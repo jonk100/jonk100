@@ -36,7 +36,7 @@ type SpanValues = "flagship" | "secondary" | "secondary-alt" | "wide";
 const gridClasses: SpanValues[] = ['flagship', 'secondary', 'secondary-alt', 'wide'];
 ---
 
-<section id="work" class:list={['section', className, classList, frame, effects]}>
+<section id="work" class:list={['section', 'section--home', className, classList, frame, effects]}>
   <Box class="container">
     <SectionLabel text="Selected Work" />
 
@@ -61,10 +61,3 @@ const gridClasses: SpanValues[] = ['flagship', 'secondary', 'secondary-alt', 'wi
   </Box>
 </section>
 
-<style>
-  .section {
-    padding-bottom: var(--space-32);
-  }
-
-
-</style>

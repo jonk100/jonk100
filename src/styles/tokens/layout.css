@@ -19,6 +19,7 @@
 
 /** Constrains content to max-width and centers it */
 .container {
+  width: 100%;
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);

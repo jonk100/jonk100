@@ -38,11 +38,11 @@ import logo from '@/assets/jonk100-white.png';
       
       <div class="nav-links-wrapper" id="nav-links-wrapper">
         <Inline gap="lg" as="nav" class="nav-links" id="nav-links">
-          <Link href="#work" label="work" tone="subtle" class="nav-link" />
+          <Link href="/#work" label="work" tone="subtle" class="nav-link" />
           <Link href="/blog" label="blog" tone="subtle" class="nav-link" />
           <Link href="/glossary" label="glossary" tone="subtle" class="nav-link" />
-          <Link href="#writing" label="writing" tone="subtle" class="nav-link" />
-          <Link href="#about" label="about" tone="subtle" class="nav-link" />
+          <Link href="/#writing" label="writing" tone="subtle" class="nav-link" />
+          <Link href="/#about" label="about" tone="subtle" class="nav-link" />
           <Link href="/design" label="design" tone="subtle" class="nav-link" />
           
           <a href="https://soundcloud.com/user-276954779" class="soundcloud-btn" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">
@@ -231,6 +231,12 @@ import logo from '@/assets/jonk100-white.png';
   @media (max-width: 808px) {
     .mobile-menu-btn {
       display: flex;
+    }
+
+    /* Keep the logo inside the 4rem header on phones */
+    .logo-image {
+      width: var(--size-24);
+      height: auto;
     }
 
     .nav-links-wrapper {
