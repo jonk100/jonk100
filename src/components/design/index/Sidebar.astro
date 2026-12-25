@@ -24,7 +24,7 @@ const { components, categories } = Astro.props;
     </a>
   </div>
 
-  <nav class="sidebar-nav">
+  <nav class="sidebar-nav" aria-label="Design system">
     {Object.entries(categories).map(([key, meta]) => {
       const list = components[key as ComponentCategory] ?? [];
       if (list.length === 0) return null;

@@ -130,10 +130,11 @@ test('props: paper elevation & interaction', async ({ page }) => {
 test('props: badge variations', async ({ page }) => {
   await page.goto('/design/badge');
   
-  await expect(page.locator('.badge--primary').first()).toBeVisible();
-  await expect(page.locator('.badge--success').first()).toBeVisible();
+  // Badge.astro maps theme and size onto the shared variant classes
+  await expect(page.locator('.badge.variant--primary').first()).toBeVisible();
+  await expect(page.locator('.badge.variant--success').first()).toBeVisible();
   await expect(page.locator('.badge--outlined').first()).toBeVisible();
-  await expect(page.locator('.badge--xs').first()).toBeVisible();
+  await expect(page.locator('.badge.control--xs').first()).toBeVisible();
 });
 
 test('props: bento grid spans', async ({ page }) => {
@@ -162,6 +163,6 @@ test('props: text polymorphism', async ({ page }) => {
   
   // The first preview should have an H2
   await expect(page.locator('h2').first()).toBeVisible();
-  // Check the label variant
-  await expect(page.locator('.text--label').first()).toBeVisible();
+  // Check the label variant in a rendered example (not the preview title or the nav's hidden status label)
+  await expect(page.locator('.preview-render .text--label').first()).toBeVisible();
 });
