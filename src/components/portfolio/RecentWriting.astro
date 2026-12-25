@@ -31,7 +31,7 @@ const posts = (await getCollection('blog'))
   .slice(0, limit);
 ---
 
-<section id="writing" class:list={['section', className, classList, frame, effects]} aria-label="Recent writing">
+<section id="writing" class:list={['section', 'section--home', className, classList, frame, effects]} aria-label="Recent writing">
   <Box class="container">
     <SectionLabel text="Recent Writing" />
 
@@ -56,11 +56,6 @@ const posts = (await getCollection('blog'))
 </section>
 
 <style>
-  .section {
-    padding-bottom: var(--space-32);
-    scroll-margin-top: var(--space-16);
-  }
-
   .writing-list {
     list-style: none;
     padding: 0;

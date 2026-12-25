@@ -24,3 +24,14 @@
   --gap-xl: var(--gap-16);
   --gap-2xl: var(--gap-20);
 }
+
+/* ─────────────────────────────────────────────
+  HOME PAGE SECTIONS
+  Shared rhythm for the home page's anchored sections
+  (#work, #writing, #about): bottom spacing, plus an
+  offset so the fixed nav doesn't cover the heading.
+───────────────────────────────────────────── */
+.section--home {
+  padding-bottom: var(--space-32);
+  scroll-margin-top: var(--space-16);
+}

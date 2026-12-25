@@ -28,7 +28,7 @@ export interface Props {
 const { frame, effects, class: className = '', "class:list": classList = {} } = Astro.props;
 ---
 
-<section id="about" class:list={['section', className, classList, frame, effects]} aria-labelledby="about-heading">
+<section id="about" class:list={['section', 'section--home', className, classList, frame, effects]} aria-labelledby="about-heading">
   <Box class="container">
     <SectionLabel text="About" />
 
@@ -85,14 +85,9 @@ const { frame, effects, class: className = '', "class:list": classList = {} } = 
 </section>
 
 <style>
-  .section {
-    padding-bottom: var(--space-32);
-    scroll-margin-top: var(--space-16);
-  }
-
   .about-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--max-width) / 3)), 1fr));
     gap: var(--space-12);
     align-items: start;
   }
@@ -114,11 +109,6 @@ const { frame, effects, class: className = '', "class:list": classList = {} } = 
     resize: vertical;
     font: inherit;
     field-sizing: content;
-  }
-
-  .contact-message:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -1px;
   }
 
   .contact-submit {
