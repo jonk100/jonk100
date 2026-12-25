@@ -29,7 +29,7 @@ The `Badge` component is a lightweight typographic indicator used for tags, stat
 ## RGB Transparency Architecture
 To achieve the "glassy" semi-transparent backgrounds characteristic of modern UI without hardcoding hundreds of hex values, we utilize RGB design tokens. By mapping theme colors to `--primary-rgb` and similar variables, the component can dynamically generate alpha-blended backgrounds:
 ```css
-.badge--primary {
+.badge.variant--primary {
   background: rgba(var(--primary-rgb), 0.15);
   color: var(--primary);
   border-color: rgba(var(--primary-rgb), 0.3);

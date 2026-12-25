@@ -163,6 +163,6 @@ test('props: text polymorphism', async ({ page }) => {
   
   // The first preview should have an H2
   await expect(page.locator('h2').first()).toBeVisible();
-  // Check the label variant inside the previews (the nav's status label is hidden until scroll)
-  await expect(page.locator('.component-preview .text--label').first()).toBeVisible();
+  // Check the label variant in a rendered example (not the preview title or the nav's hidden status label)
+  await expect(page.locator('.preview-render .text--label').first()).toBeVisible();
 });
