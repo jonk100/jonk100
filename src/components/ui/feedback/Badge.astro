@@ -70,5 +70,8 @@ const {
   .badge--outlined {
     background: transparent !important;
     border: 1px solid currentColor;
+    /* Filled themes (e.g. accent) set dark text for their solid background;
+       on a transparent background that text disappears, so keep it readable. */
+    color: var(--text-4) !important;
   }
 </style>

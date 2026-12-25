@@ -4,14 +4,17 @@
 @import './markdown.css';
 
 
+/* Reset sits at the top level on purpose: nested inside :root it becomes
+   `:root *`, which outranks every single-class rule loaded before it
+   (e.g. .container's padding) and silently zeroes their margin/padding. */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
   --mono: 'JetBrains Mono', monospace;
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
 
   html {
     scroll-behavior: smooth;
