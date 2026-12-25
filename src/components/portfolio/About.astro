@@ -1,0 +1,127 @@
+---
+/**
+ * src/components/portfolio/About.astro
+ * About section for the home page, with a short bio and a contact form.
+ * - Anchors the nav's "about" link (#about) and holds the contact form (#contact)
+ * - Uses a native HTML form handled by Netlify Forms, so no email address is published and no client JS ships
+ * - Includes a hidden honeypot field to filter spam bots
+ * @props (local): None
+ * @props (global): class, class:list, frame, effects
+ */
+import type { FrameVariant, ComponentEffect } from 'src/types/variants.types';
+import Box from '../ui/layout/Box.astro';
+import Stack from '../ui/layout/Stack.astro';
+import Inline from '../ui/layout/Inline.astro';
+import Text from '../ui/typography/Text.astro';
+import SectionLabel from '../ui/typography/SectionLabel.astro';
+import Input from '../ui/input/Input.astro';
+import Button from '../ui/controls/Button.astro';
+import Link from '../ui/primitives/Link.astro';
+
+export interface Props {
+  frame?: FrameVariant;
+  effects?: ComponentEffect | ComponentEffect[];
+  class?: string;
+  "class:list"?: Record<string, boolean> | any[];
+}
+
+const { frame, effects, class: className = '', "class:list": classList = {} } = Astro.props;
+---
+
+<section id="about" class:list={['section', className, classList, frame, effects]} aria-labelledby="about-heading">
+  <Box class="container">
+    <SectionLabel text="About" />
+
+    <div class="about-grid">
+      <Stack gap="lg" class="about-bio">
+        <Text as="h2" type="h3" id="about-heading">Hi, I'm Jon.</Text>
+        <Text as="p" type="body" tone="subtle">
+          I'm a writer, musician, teacher and developer. I like to write stuff, and I build tools that help me write and teach more efficiently, usually with Astro, TypeScript and plain CSS.
+        </Text>
+        <Text as="p" type="body" tone="subtle">
+          Have a project, a role or a question? Send me a note and I'll get back to you.
+        </Text>
+        <Inline gap="lg" as="nav" aria-label="Elsewhere" class="about-links">
+          <Link href="https://github.com/jonk100" label="GitHub" tone="subtle" target="_blank" rel="noopener noreferrer" />
+          <Link href="https://soundcloud.com/user-276954779" label="SoundCloud" tone="subtle" target="_blank" rel="noopener noreferrer" />
+          <Link href="https://buymeacoffee.com/jonk100" label="Buy me a coffee" tone="subtle" target="_blank" rel="noopener noreferrer" />
+        </Inline>
+      </Stack>
+
+      <form
+        id="contact"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="contact-form"
+        aria-label="Contact form"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="honeypot" hidden>
+          <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <Stack gap="md">
+          <Input label="Name" name="name" id="contact-name" autocomplete="name" required />
+          <Input label="Email" name="email" id="contact-email" type="email" autocomplete="email" required />
+          <div class="input-wrapper">
+            <label for="contact-message" class="input-label">
+              Message <span class="required">*</span>
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              required
+              class="control variant--default control--md contact-message"
+            ></textarea>
+          </div>
+          <Button type="submit" theme="primary" size="lg" label="Send message" class="contact-submit" />
+        </Stack>
+      </form>
+    </div>
+  </Box>
+</section>
+
+<style>
+  .section {
+    padding-bottom: var(--space-32);
+    scroll-margin-top: var(--space-16);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .about-links {
+    font-family: var(--mono);
+  }
+
+  .contact-form {
+    scroll-margin-top: var(--space-16);
+  }
+
+  .contact-message {
+    width: 100%;
+    min-height: calc(var(--space-16) * 2);
+    justify-content: flex-start;
+    text-align: left;
+    cursor: text;
+    resize: vertical;
+    font: inherit;
+    field-sizing: content;
+  }
+
+  .contact-message:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  .contact-submit {
+    justify-self: start;
+  }
+</style>
