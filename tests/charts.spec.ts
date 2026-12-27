@@ -102,3 +102,18 @@ test('Copy email copies the address', async ({ page, context }) => {
   await expect(page.locator('#copy')).toHaveText('Copied');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('jk@jksongs.com');
 });
+
+test('every chart has 4 bars on a line, on a computer and a phone', async ({ page }) => {
+  for (const [path, where] of [['/', '#chart'], ['/projects/chordsheet', '#sheet'], ['/projects/slaktrak', '#sheet']]) {
+    await page.goto(path);
+    for (const width of [1360, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const lines = await page.locator(`${where} .bars`).evaluateAll((all) => all.map((row) => {
+        const tops = [...row.querySelectorAll('.bar')].map((bar) => Math.round(bar.getBoundingClientRect().top));
+        return [...new Set(tops)].map((top) => tops.filter((other) => other === top).length);
+      }));
+      for (const line of lines) for (const [i, count] of line.entries()) expect(count, `${path} at ${width}px`).toBe(i < line.length - 1 ? 4 : count);
+      expect(Math.max(...lines.flat()), `${path} at ${width}px`).toBe(4);
+    }
+  }
+});

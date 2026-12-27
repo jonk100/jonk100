@@ -6,6 +6,7 @@ Jon isn't a programmer: explain what you did in plain words. `README.md` says ho
 
 - **This repository is public, and pushing `base` publishes.** Netlify builds `base` for jonk100.netlify.app. Commit freely, but push only when Jon has agreed to publish.
 - On the site, ChordSheet is called **"An untitled chord sheet app"** (Jon, 2026-12-27), or "the chord sheet app" inside a sentence. Code, folders and the address keep `chordsheet`.
+- A chord sheet always has **4 bars on a line**, on every screen (Jon, 2026-12-27). A test checks this.
 - **Never put Jon's Gmail address on the site**, and link no `workers.dev` address. The contact address is in `src/site.ts`. A test checks this.
 - **Ask Jon before anything that changes his Cloudflare account.**
 - **Don't invent facts or feelings for Jon.** A project page gets a "Why I made it" section only when Jon has given the reason.

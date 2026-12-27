@@ -45,11 +45,10 @@ h1 { font:400 clamp(34px,4.7vw,64px)/1.06 var(--font-title); letter-spacing:0; c
 .song { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 24px; padding-bottom:12px }
 .song b { font-size:22px; font-weight:800; letter-spacing:-.01em }
 .song span { color:var(--soft) }
-.part { display:grid; grid-template-columns:112px minmax(0,1fr); align-items:stretch; margin-top:14px }
+.part { display:grid; grid-template-columns:112px minmax(0,1fr); align-items:stretch; margin-top:30px }
 .mark { align-self:center; justify-self:start; border:2px solid var(--ink); padding:3px 9px 4px; font-weight:700; font-size:16px; line-height:1.2 }
-.bars { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); position:relative }
-.bars.four { grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,4fr) }
-.bar { position:relative; height:clamp(74px,7.2vw,100px); border:0; border-left:2px solid var(--ink); background:none; color:inherit; padding:0; cursor:pointer;
+.bars { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:24px; position:relative }
+.bar { position:relative; height:clamp(70px,5.8vw,82px); border:0; border-left:2px solid var(--ink); background:none; color:inherit; padding:0; cursor:pointer;
   font:800 clamp(26px,3.1vw,42px)/1 var(--font-page); letter-spacing:-.03em; display:grid; place-items:center; isolation:isolate }
 .bar sup { font-size:.5em; font-weight:700; letter-spacing:0; vertical-align:.62em; line-height:0; margin-left:1px }
 .bar::before { content:""; position:absolute; z-index:-1; inset:20% 5px 18% 5px; background:var(--marker); clip-path:polygon(0 8%,100% 0,99.2% 94%,.6% 100%);
@@ -64,9 +63,6 @@ h1 { font:400 clamp(34px,4.7vw,64px)/1.06 var(--font-title); letter-spacing:0; c
 .close { border-right:7px solid var(--ink) }
 .close::after { right:3px; border-right:2px solid var(--ink); background:radial-gradient(circle at 3px 38%,var(--ink) 3px,#0000 3.6px),radial-gradient(circle at 3px 62%,var(--ink) 3px,#0000 3.6px) }
 .times { position:absolute; right:0; top:-19px; font-weight:700; font-size:15px; line-height:1 }
-.how { display:flex; align-items:center; gap:18px; padding-left:clamp(18px,2.6vw,36px) }
-.how p { color:var(--soft); font-size:16px; line-height:1.35; max-width:25em }
-.how .btn { white-space:nowrap; flex:none }
 
 /* sections */
 section { padding-block:clamp(48px,6.5vw,96px) }
@@ -132,11 +128,7 @@ footer span { margin-right:auto; font-weight:400; color:var(--lilac) }
   .links { display:none; position:absolute; inset:100% 0 auto; flex-direction:column; align-items:stretch; padding:8px var(--edge) 16px; background:var(--deep); border-bottom:1px solid #ffffff1a }
   .links.show { display:flex }
   .hi .in { grid-template-columns:1fr }
-  .part { grid-template-columns:1fr; gap:8px; margin-top:20px }
-  .bars { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:10px }
-  .bars.four { grid-template-columns:repeat(4,minmax(0,1fr)) }
-  .bar:nth-child(4):not(.close) { border-right:2px solid var(--ink) }
-  .how { grid-column:1/-1; padding:10px 0 0 }
+  .part { grid-template-columns:1fr; gap:12px; margin-top:26px }
   .work, .work + .work, .under, .toon .wrap, .learn .wrap { grid-template-columns:1fr }
   .work + .work .txt { order:0 }
   .more li { grid-template-columns:minmax(0,1fr) auto } .more li p { grid-column:1/-1; grid-row:2 }
@@ -182,7 +174,7 @@ footer span { margin-right:auto; font-weight:400; color:var(--lilac) }
 .btn[aria-pressed=true] { background:var(--marker); color:var(--ink); border-color:var(--ink) }
 .btn:disabled { opacity:.45; cursor:default }
 .sheet .part { display:block; margin-top:22px } .sheet .mark { display:inline-block; margin-bottom:12px }
-.sheet .bars { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:12px }
+
 .sheet .bar { height:78px; font-size:clamp(24px,2.5vw,35px) } .sheet .bar.split { font-size:clamp(17px,1.7vw,24px) }
 .bar.end { border-right:2px solid var(--ink) }
 .in-bar { padding:0 8px } .bar.split .in-bar > * + * { margin-left:.5em }

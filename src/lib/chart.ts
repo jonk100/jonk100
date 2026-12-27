@@ -39,11 +39,11 @@ function drawBar(bar: Bar, last: boolean): string {
     + `<span class="in-bar">${bar.chords.map(draw).join(' ')}</span>${times && ` <span class="times">${times.trim()}</span>`}</button>`;
 }
 
-/** `perLine` bars go on a line on a wide screen. */
-export function drawChart(chart: Chart, perLine = 4): string {
+/** A chart always has 4 bars on a line, on every screen. */
+export function drawChart(chart: Chart): string {
   return chart.sections.map(({ name, bars }) => {
-    const row = bars.map((bar, i) => drawBar(bar, (i + 1) % perLine === 0 || i === bars.length - 1)).join('');
+    const row = bars.map((bar, i) => drawBar(bar, (i + 1) % 4 === 0 || i === bars.length - 1)).join('');
     const mark = name && `<span class="mark">${safe(name)}</span>`;
-    return `<div class="part">${mark}<div class="bars${bars.length <= 4 ? ' four' : ''}">${row}</div></div>`;
+    return `<div class="part">${mark}<div class="bars">${row}</div></div>`;
   }).join('');
 }

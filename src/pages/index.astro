@@ -17,11 +17,13 @@ import roofdustLogo from '../assets/site/roofdust-logo.webp';
 import twilight from '../assets/site/twilight.webp';
 
 const song = `:Verse
-(G G Em Em C C D D)x6
+(G G Em Em
+C C D D)x6
 :Chorus
 (C Dadd9 Em Em)x2
 :Bridge
-(Em Em D D Am C D D)x2`;
+(Em Em D D
+Am C D D)x2`;
 const chart = readChart(song, 'G');
 
 const posts = (await getCollection('blog', ({ data }) => data.frontPage))
@@ -57,7 +59,7 @@ const person = {
 
   <section class="wrap chart" aria-label="A playable chord chart of Save the World, Kids">
     <div class="song"><b>Save the World, Kids</b><span>Jon Krause</span><span>Key of {chart.key}, 120 beats a minute</span></div>
-    <div id="chart" set:html={drawChart(chart, 8)} />
+    <div id="chart" set:html={drawChart(chart)} />
   </section>
 
   <section id="tools" class="wrap">
