@@ -1,25 +1,20 @@
 ---
 title: "re:MindMatters Apps"
 description: "A suite of full-stack self-care tools featuring a custom TipTap rich-text editor, real-time Supabase synchronization, and a two-tier XState & NanoStores state architecture."
-category: "Web Apps"
-index: "04"
 tags: ["Astro", "Supabase", "TypeScript", "XState", "NanoStores", "TipTap"]
-imageSrc: "/rmm-editor-machine.gif"
-delay: 0.4
-liveUrl: "https://remindmatters.netlify.app/app/habit/track"
-githubUrl: "https://github.com/jonk100/astro-starwind"
+cover: "../../assets/projects/rmm-habit-tracker.png"
+coverAlt: "The habit tracker, a month of colored rows"
+codeUrl: "https://github.com/jonk100/reMindMatters"
+live:
+  label: "Visit re:MindMatters"
+  url: "https://remindmatters.netlify.app/"
 ---
-import Image from '../../components/ui/primitives/Image.astro';
 
 The re:MindMatters Apps represent the highly interactive, authenticated core of the MindMatters self-care ecosystem. While its companion platform—the **[re:MindMatters Blog](/projects/remind-blog)**—focuses on statically pre-rendered content pages, the Apps suite provides a suite of dynamic, data-driven tools designed to help users track habits, journal, and manage their self-care routines.
 
 Building an interactive web app with server-side rendered frameworks like Astro requires careful architectural decisions: how to manage complex local user state, synchronize database records in the background, and provide a fluid writing canvas without bloating the client with unnecessary JavaScript.
 
-<Image 
-  src="/cardgridview.png" 
-  alt="re:MindMatters Apps Main Self-Care Dashboard" 
-  shape="landscape" 
-/>
+<Image src="cardgridview.png" alt="re:MindMatters Apps Main Self-Care Dashboard" />
 
 ---
 
@@ -124,11 +119,7 @@ export const wordCount = computed(editorStore, (s) =>
 
 Other interface islands (like counters, toolbar indicators, and sidebars) subscribe directly to these lightweight stores, keeping them completely decoupled from the internal mechanics of the background XState machines.
 
-<Image 
-  src="/rmm-editor-machine.gif" 
-  alt="re:MindMatters Interactive Habit Tracker State Diagrams" 
-  shape="landscape" 
-/>
+<Image src="rmm-editor-machine.gif" alt="re:MindMatters Interactive Habit Tracker State Diagrams" />
 
 ---
 
@@ -203,4 +194,3 @@ This guarantees end-to-end type safety: Zod validates user inputs in the API lay
 The Apps suite operates as a unified self-care portal alongside the other projects in the ecosystem:
 * **The Dynamic Center**: You are currently reading about the **re:MindMatters Apps**—designed to manage habits, journaling, and active user states.
 * **The Content Engine**: Explore the statically generated companion publication, **[re:MindMatters Blog](/projects/remind-blog)**, designed to publish performant mental health guides.
-* **The Style Blueprint**: Inspect the visual toolkit and atomic primitives in the **[Design System Blueprint](/design)**.

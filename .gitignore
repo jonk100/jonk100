@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# design mockups the site was built from
+docs/mockups/
+
+# tests
+test-results/
+playwright-report/
+.wrangler/

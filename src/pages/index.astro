@@ -1,94 +1,163 @@
 ---
-/**
- * src/pages/index.astro
- * The index/landing page of the portfolio.
- * - Displays premium background ambient animation glows.
- * - Renders navigation bar, high-impact hero header, grid-based project bento, recent writing, and the about/contact section.
- * - Injects structured JSON-LD Person schema to maximize search engine richness.
- * @props (local): None
- */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import { drawChart } from '../lib/chart';
+import { readChart } from '../lib/chordsheet/build';
+import { apps, day, seriesBible } from '../site';
+import jon from '../assets/site/jon.webp';
+import chordsheet from '../assets/site/chordsheet.webp';
+import slaktrak from '../assets/site/slaktrak.webp';
+import nigel from '../assets/site/nigel.webp';
+import clive from '../assets/site/clive.webp';
+import wready from '../assets/site/wready.webp';
+import roofdust from '../assets/site/roofdust.webp';
+import roofdustLogo from '../assets/site/roofdust-logo.webp';
+import twilight from '../assets/site/twilight.webp';
 
-import Layout from '../layouts/Layout.astro';
-import NavBar from '../components/portfolio/NavBar.astro';
-import Hero from '../components/portfolio/Hero.astro';
-import ProjectBento from '../components/portfolio/ProjectBento.astro';
-import RecentWriting from '../components/portfolio/RecentWriting.astro';
-import About from '../components/portfolio/About.astro';
+const song = `:Verse
+(G G Em Em C C D D)x6
+:Chorus
+(C Dadd9 Em Em)x2
+:Bridge
+(Em Em D D Am C D D)x2`;
+const chart = readChart(song, 'G');
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Jon",
-  "alternateName": "jonk100",
-  "description": "Writer, musician, developer, and teacher building high-performance educational and writing tools.",
-  "url": "https://jonk100.netlify.app",
-  "image": "https://jonk100.netlify.app/og-image.jpg",
-  "jobTitle": ["Writer", "Musician", "Developer", "Teacher"],
-  "sameAs": [
-    "https://github.com/jonk100"
-  ],
-  "knowsAbout": [
-    "Software Engineering",
-    "Astro",
-    "TypeScript",
-    "Creative Writing",
-    "Pedagogy",
-    "Music Composition"
-  ]
+const posts = (await getCollection('blog', ({ data }) => data.frontPage))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Jon Krause',
+  url: Astro.site,
+  sameAs: ['https://jksongs.com', 'https://github.com/jonk100'],
 };
 ---
 
-<Layout title="Jon — Portfolio & Creative Lab for Writing, Music & Code" description="Writer, musician, developer and teacher. I build to help me write and teach, usually with Astro and TypeScript.">
-	<!-- Schema Markup -->
-	<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Page
+  title="Jon Krause: songs, scripts, and the tools to write them"
+  description="Jon Krause writes songs and scripts and builds the tools to write them with: ChordSheet, SlakTrak, wReady, and a course that teaches Rust with sound."
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
 
-	<!-- Premium background gradients -->
-	<div class="glow glow-1"></div>
-	<div class="glow glow-2"></div>
-	
-	<main>
-		<Hero />
-		<ProjectBento />
-		<RecentWriting />
-		<About />
-	</main>
-	
-</Layout>
+  <header class="sky">
+    <div class="wrap in">
+      <div>
+        <h1>I write songs and scripts, and build the tools I write them with.</h1>
+        <div class="go">
+          <button class="btn" id="play" type="button">Play the chart</button>
+          <p>“Save the World, Kids”, or press any bar to hear one chord.</p>
+        </div>
+      </div>
+      <Image class="face" src={jon} alt="Jon in a rainbow shirt, leaning back on tiled steps with an acoustic guitar" loading="eager" fetchpriority="high" />
+    </div>
+  </header>
 
-<style>
-	main {
-		position: relative;
-		z-index: 10;
-	}
+  <section class="wrap chart" aria-label="A playable chord chart of Save the World, Kids">
+    <div class="song"><b>Save the World, Kids</b><span>Jon Krause</span><span>Key of {chart.key}, 120 beats a minute</span></div>
+    <div id="chart" set:html={drawChart(chart, 8)} />
+  </section>
 
-	/* Ambient Background Glows */
-	.glow {
-		position: fixed;
-		width: 600px;
-		height: 600px;
-		border-radius: 50%;
-		filter: blur(120px);
-		z-index: 0;
-		pointer-events: none;
-		opacity: 0.15;
-		animation: float 20s ease-in-out infinite alternate;
-	}
+  <section id="tools" class="wrap">
+    <h2>Music tools</h2>
+    <div class="work">
+      <Image class="shot" src={chordsheet} alt="ChordSheet with a chart typed on the left and shown as chord cards on the right" />
+      <div class="txt">
+        <h3>ChordSheet</h3>
+        <p>Type a chord chart as plain text and see it as cards or as a printed page. Drag bars around, change the key, switch to Nashville numbers, and save a PDF for the band.</p>
+        <p class="small">Written in Rust. It read the chart at the top of this page.</p>
+        {apps.chordsheet && <a class="btn" href={apps.chordsheet}>Open ChordSheet</a>}
+        <a class:list={['btn', apps.chordsheet && 'line']} href="/projects/chordsheet">{apps.chordsheet ? 'How it works' : 'Try ChordSheet'}</a>
+      </div>
+    </div>
+    <div class="work">
+      <Image class="shot" src={slaktrak} alt="SlakTrak showing a chord progression, a harmony wheel and a keyboard" />
+      <div class="txt">
+        <h3>SlakTrak</h3>
+        <p>A place to try out chords before they’re a song. Line up a progression, put bass and drums under it, then take it to your recording software as MIDI or to ChordSheet as a chart.</p>
+        {apps.slaktrak && <a class="btn" href={apps.slaktrak}>Open SlakTrak</a>}
+        <a class:list={['btn', apps.slaktrak && 'line']} href="/projects/slaktrak">{apps.slaktrak ? 'How it works' : 'See SlakTrak'}</a>
+      </div>
+    </div>
+    <ul class="more">
+      <li><b>Chordfinder</b><p>Tap a guitar neck or a piano and it names the chord you’re holding.</p><span class="state">Coming next</span></li>
+      <li><b>Practice</b><p>A practice log for any instrument.</p><span class="state">In the works</span></li>
+      <li><b>Plugins</b><p>Amps, synths, drums and mixing tools, including SovereignAmp, IronBass, JSynth100 and Vocal Rider.</p><span class="state">In the works</span></li>
+    </ul>
+  </section>
 
-	.glow-1 {
-		top: -100px;
-		left: -200px;
-		background: var(--accent);
-	}
+  <section id="script" class="wrap script">
+    <h2>Scripts</h2>
+    <div class="pair">
+      <Image src={nigel} alt="MI5 agent Nigel Finch in a raincoat on a London street" />
+      <Image src={clive} alt="MI5 agent Clive Barrow holding papers in the fog" />
+    </div>
+    <div class="under">
+      <div class="txt">
+        <h3>Her Majesty’s Displeasure</h3>
+        <p>A six-part limited series about a covert, completely bungled MI5 campaign, authorized by an insulted Prince Philip, to quietly fracture The Beatles.</p>
+        <a class="btn" href={seriesBible}>Read the series bible</a>
+        <a class="btn line" href="/projects/hmd">How I wrote it</a>
+      </div>
+      <div class="ready">
+        <Image src={wready} alt="wReady showing the character page for Nigel Finch" />
+        <p>I built <a href="/projects/wready">wReady</a> to write it in: every scene, character and plot line in one place. It’s retired now, and kept here in pictures.</p>
+      </div>
+    </div>
+  </section>
 
-	.glow-2 {
-		bottom: -200px;
-		right: -100px;
-		background: var(--primary);
-		animation-delay: -10s;
-	}
+  <section id="toon" class="toon">
+    <div class="wrap">
+      <Image class="still" src={roofdust} alt="Gary shouting at Lou and Jimmy on a factory roof" />
+      <div>
+        <h2 class="plain"><Image class="name" src={roofdustLogo} alt="Roofdust" /></h2>
+        <p>An animated comedy for adults, set on a roof. It’s early days.</p>
+        <pre><b>GARY</b> [point, squint]: It was a SLOPED floor! And they called my name while I was mid-stride!</pre>
+        <p class="small">That line made the picture. My tool animate-dot-txt turns a scene typed as plain text into animation.</p>
+      </div>
+    </div>
+  </section>
 
-	@keyframes float {
-		0% { transform: translate(0, 0) scale(1); }
-		100% { transform: translate(100px, 100px) scale(1.1); }
-	}
-</style>
+  <section id="learn" class="learn">
+    <div class="wrap">
+      <div class="txt">
+        <h2>Resonance</h2>
+        <h3>Learn Rust by making sound</h3>
+        <p>A course for people who have never programmed. Every example is about music, from naming a note to a program that plays a song you typed.</p>
+        {apps.resonance ? <a class="btn" href={apps.resonance}>Start the course</a> : <p><b>Opens here soon.</b></p>}
+      </div>
+      <ol>
+        {['Hello, A440', 'Pitch and octaves', 'The equal-temperament machine', 'Naming the notes', 'Scales are recipes', 'Your first sound', 'Notes with feeling', 'Color and mood', 'Who holds the tape?', 'The pedalboard', 'The arpeggiator', 'Reading sheet music', 'The tracker'].map((lesson) => <li>{lesson}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="blog" class="wrap blog">
+    <h2>Blog</h2>
+    <ul class="posts">
+      {posts.map(({ id, data }) => (
+        <li><time datetime={data.pubDate.toISOString().slice(0, 10)}>{day(data.pubDate)}</time><a href={`/blog/${id}`}>{data.title}</a></li>
+      ))}
+    </ul>
+    <p class="also"><a href="/blog">All posts</a><a href="/glossary">Glossary of programming words</a></p>
+  </section>
+
+  <section id="hi" class="sky hi">
+    <div class="wrap in">
+      <Image src={twilight} alt="Jon playing acoustic guitar barefoot on a beach rug under a deep indigo and pink twilight sky" />
+      <div class="txt">
+        <h2 class="plain title">Hi, I’m Jon.</h2>
+        <p>I write songs and play guitar. The song at the top is out January 7, 2027. <a href="https://jksongs.com">Hear it at jksongs.com</a>.</p>
+        <p>Have a project, a role or a question? Send me a note.</p>
+        <CopyEmail />
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { makePlayer } from '../lib/player';
+  makePlayer(document.getElementById('chart')!, document.getElementById('play') as HTMLButtonElement, 'Play the chart');
+</script>

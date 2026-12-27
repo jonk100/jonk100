@@ -248,7 +248,7 @@ It transpiles a simple `const` variable declaration into an old-school `var` dec
 
 ---
 
-# 1. AST Types (`ast.ts`)
+### 1. AST Types (`ast.ts`)
 
 ```ts
 /**
@@ -272,7 +272,7 @@ export type Node = Program | VariableDeclaration;
 
 ---
 
-# 2. The Transformer (The Core Transpiler Logic)
+### 2. The Transformer (The Core Transpiler Logic)
 
 This function walks the AST and creates a completely new, modified AST.
 
@@ -311,7 +311,7 @@ export function transform(ast: Program): Program {
 
 ---
 
-# 3. Code Generator (`generator.ts`)
+### 3. Code Generator (`generator.ts`)
 
 Converts the newly modified AST back into a plain string of code.
 
@@ -338,7 +338,7 @@ export function generateCode(node: Node): string {
 
 ---
 
-# 4. Usage (`index.ts`)
+### 4. Usage (`index.ts`)
 
 ```ts
 import { transform } from "./transformer";
@@ -374,7 +374,7 @@ console.log(generateCode(transpiledAST));
 
 ---
 
-# 5. What this tiny transpiler demonstrates
+### 5. What this tiny transpiler demonstrates
 
 Even in this simplified example, you can see the core architectural pattern of tools like Babel:
 

@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import { apps } from '../site';
+import cssmen from '../assets/site/cssmen.webp';
+import mind from '../assets/site/rmm.webp';
+import habits from '../assets/site/rmm-habits.webp';
+import lion from '../assets/site/throughlion.webp';
+---
+
+<Page title="Other projects · Jon Krause" description="Things Jon Krause has built that aren’t about songs or scripts: CSSMen, re:MindMatters, Throughlion and tools for his own computers.">
+  <header class="sky inner"><div class="wrap in alone"><div><h1>Other projects</h1><p>Things I’ve built that aren’t about songs or scripts.</p></div></div></header>
+
+  <section class="wrap men">
+    <Image src={cssmen} alt="The CSSMen mascot: a masked superhero in a rainbow beret, holding a palette and a paintbrush" loading="eager" />
+    <div class="txt">
+      <h2 class="plain">CSSMen</h2>
+      <p class="lead">A squad of small tools for making the parts of a web page that are easier to see than to type.</p>
+      <dl>
+        <div><dt>PaletteMan</dt><dd>Color palettes, with contrast checked</dd></div>
+        <div><dt>MotionMan</dt><dd>Animation curves you draw</dd></div>
+        <div><dt>ShadowMan</dt><dd>Shadows built up in layers</dd></div>
+        <div><dt>PrismMan</dt><dd>Gradients with up to 8 colors</dd></div>
+      </dl>
+      {apps.cssmen ? <a class="btn" href={apps.cssmen}>Open CSSMen</a> : <p><b>Moving to a new address soon.</b></p>}
+    </div>
+  </section>
+
+  <section class="mind">
+    <div class="wrap">
+      <div class="txt">
+        <h2 class="plain">re:MindMatters</h2>
+        <p class="lead">A mental health blog, with a habit tracker and a journal behind it.</p>
+        <p>The blog covers psychology, self-reflection and self-care. The tools save as you write.</p>
+        <a class="btn" href="https://remindmatters.netlify.app/">Visit re:MindMatters</a>
+        <a class="btn line" href="https://github.com/jonk100/reMindMatters">See the code</a>
+        <p>How I built <a href="/projects/remind-blog">the blog</a> and <a href="/projects/remind-apps">the tools</a></p>
+      </div>
+      <div class="stack">
+        <Image src={mind} alt="The re:MindMatters blog, a grid of illustrated articles" />
+        <Image src={habits} alt="The habit tracker, a month of colored rows" />
+      </div>
+    </div>
+  </section>
+
+  <section class="lion">
+    <div class="wrap">
+      <Image src={lion} alt="Throughlion’s opening page: Civilization is not a sequence of events. It is a system of lives." />
+      <div class="under">
+        <div class="txt"><h2 class="plain">Throughlion</h2><p class="lead">History told through ordinary people, and the ways events pull on each other.</p></div>
+        <div class="txt">
+          <p>A design and a working start for a history site you explore like a map instead of reading by date.</p>
+          <a class="btn line" href="/projects/throughlion">How it works</a>
+          <a class="btn line" href="https://github.com/jonk100/throughlion">See the code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>For my own computers</h2>
+    <ul class="more first">
+      <li><b>Niri Settings</b><p>The settings app that niri, a Linux desktop, doesn’t come with. Click to change things instead of editing a text file. Written in Rust.</p><span class="state">Not public yet</span></li>
+      <li><b>Shell Telemetry</b><p>Keeps a history of every command run on my computers, and says whether I ran it or an AI did.</p><span class="state">Not public yet</span></li>
+      <li><b>Patchbay</b><p>One shared memory and to-do list for all the AI tools I work with.</p><span class="state">Private</span></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .men { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--gap); align-items: center; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px var(--gap); margin: 28px 0 6px; }
+  dt { font-weight: 800; font-size: 21px; letter-spacing: -.01em; }
+  dd { margin: 0; color: var(--soft); }
+  .mind { background: var(--marker); }
+  .mind .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--gap); align-items: center; }
+  .mind .btn:hover { background: var(--paper); }
+  .mind a:not(.btn):hover { background: var(--ink); color: var(--marker); }
+  .stack { position: relative; padding-bottom: 17%; }
+  .stack img { width: 86%; border-radius: 10px; box-shadow: 0 14px 40px #5a2d0055; }
+  .stack img + img { position: absolute; right: 0; bottom: 0; width: 62%; }
+  .lion { background: #0d0d0d; color: #f4efe8; }
+  .lion img { width: 100%; border-radius: 6px; box-shadow: 0 0 0 1px #ffffff1f; }
+  .lion .btn.line:hover { border-color: var(--marker); }
+  @media (max-width: 820px) {
+    .men, .mind .wrap { grid-template-columns: 1fr; }
+    .men img { width: min(320px, 80%); }
+  }
+  @media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: 12px; } }
+</style>

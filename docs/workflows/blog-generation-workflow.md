@@ -18,7 +18,7 @@ To ensure the post is deeply grounded in the real details of the implementation:
    - *Example User Question*: *"Why is there a tab indentation on the first line?"*
    - *Reframed Internal Monologue*: *"Wait, I booted up the dev server and noticed a stray tab indentation on the first line of my code block. Why is that? Ah! HTML `<pre>` tags preserve whitespace literally..."*
 3. **Architectural Choices & Debugging Battles**: Focus on both:
-   - **The "Why" (Architectural Decisions)**: Design tokens vs variants, build-time vs runtime execution, DRY code systems.
+   - **The "Why" (Architectural Decisions)**: Build-time vs runtime execution, DRY code systems.
    - **The "How" (Debugging Struggles)**: esbuild parsing errors, CSS specificity overrides, JSX escaping issues.
 
 ---
@@ -40,20 +40,10 @@ Once the user approves the topic and title, create the MDX file under `src/conte
    title: "A Compelling Geometric Title"
    description: "A summary that makes developers want to click and learn."
    pubDate: YYYY-MM-DD
-   tags: ["Astro", "Web Development", "Design Systems"]
+   tags: ["Astro", "Web Development"]
    ---
    ```
-2. **Escaping Nested Code Blocks (4-Backtick Rule)**:
-   If the blog post showcases markdown examples containing triple-backtick blocks (e.g. ` ```astro ... ``` `), the outer code block in MDX **MUST** be declared using **four backticks** (````) to prevent the compiler from closing the block early and throwing syntax errors:
-   ````markdown
-   ````mdx
-   <ComponentPreview title="Example">
-     ```astro
-     <Link href="#" />
-     ```
-   </ComponentPreview>
-   ````
-   ````
+2. **Front page**: add `frontPage: true` to list the post on the front page too.
 3. **Tone**: Informative, educational, matter-of-fact, concise, yet casual and accessible.
 
 ---

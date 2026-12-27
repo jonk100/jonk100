@@ -571,7 +571,7 @@ It parses only simple expressions like:
 
 ---
 
-# 1. AST Types (`ast.ts`)
+### 1. AST Types (`ast.ts`)
 
 ```ts
 /**
@@ -595,7 +595,7 @@ export interface BinaryExpression {
 
 ---
 
-# 2. Tokenizer (`tokenizer.ts`)
+### 2. Tokenizer (`tokenizer.ts`)
 
 Converts raw text → tokens.
 
@@ -672,7 +672,7 @@ export function tokenize(input: string): Token[] {
 
 ---
 
-# 3. Parser (`parser.ts`)
+### 3. Parser (`parser.ts`)
 
 This builds the AST and handles precedence.
 
@@ -805,7 +805,7 @@ export class Parser {
 
 ---
 
-# 4. Usage (`index.ts`)
+### 4. Usage (`index.ts`)
 
 ```ts
 import { tokenize } from "./tokenizer";
@@ -823,7 +823,7 @@ console.log(JSON.stringify(ast, null, 2));
 
 ---
 
-# 5. Example output AST
+### 5. Example output AST
 
 For:
 
@@ -866,7 +866,7 @@ You get:
 
 ---
 
-# 6. What this tiny parser demonstrates
+### 6. What this tiny parser demonstrates
 
 Even at this scale, you already get:
 
@@ -878,7 +878,7 @@ Even at this scale, you already get:
 
 ---
 
-# 7. What’s missing (intentionally)
+### 7. What’s missing (intentionally)
 
 Real parsers add:
 

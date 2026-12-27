@@ -85,11 +85,11 @@ let count = 42;
 
 The lexer scans the text and spits out structured pairs:
 
-* `let` $\rightarrow$ **Keyword (LET)**
-* `count` $\rightarrow$ **Identifier (IDENT)**
-* `=` $\rightarrow$ **Operator (ASSIGN)**
-* `42` $\rightarrow$ **Literal (NUMBER)**
-* `;` $\rightarrow$ **Punctuation (SEMICOLON)**
+* `let` → **Keyword (LET)**
+* `count` → **Identifier (IDENT)**
+* `=` → **Operator (ASSIGN)**
+* `42` → **Literal (NUMBER)**
+* `;` → **Punctuation (SEMICOLON)**
 
 This abstraction strips away the individual character complexities, giving downstream tools a highly uniform sequence to process.
 
@@ -252,7 +252,7 @@ Below is a minimal **hand-written Tokenizer in TypeScript**. It demonstrates the
 
 ---
 
-# 1. Token Types (`types.ts`)
+### 1. Token Types (`types.ts`)
 
 ```ts
 /**
@@ -277,7 +277,7 @@ export interface Token {
 
 ---
 
-# 2. Tokenizer Implementation (`tokenizer.ts`)
+### 2. Tokenizer Implementation (`tokenizer.ts`)
 
 ```ts
 import { Token, TokenType } from "./types";
@@ -367,7 +367,7 @@ export function tokenize(sourceCode: string): Token[] {
 
 ---
 
-# 3. Usage (`index.ts`)
+### 3. Usage (`index.ts`)
 
 ```ts
 import { tokenize } from "./tokenizer";
@@ -381,7 +381,7 @@ console.log(JSON.stringify(tokenStream, null, 2));
 
 ---
 
-# 4. Example Token Stream Output
+### 4. Example Token Stream Output
 
 Running the input string above through the tokenizer generates the following structured stream:
 
@@ -423,7 +423,7 @@ Running the input string above through the tokenizer generates the following str
 
 ---
 
-# 5. What this tiny tokenizer demonstrates
+### 5. What this tiny tokenizer demonstrates
 
 * **Lossless grouping:** Characters like `1`, `0`, and `0` are compressed safely into one distinct entity (`100`).
 * **Categorization:** It distinguishes user variables (`limit`) from embedded engine instructions (`let`).

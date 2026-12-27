@@ -1,26 +1,20 @@
 ---
 title: "re:MindMatters Blog"
 description: "A high-performance mental health publication designed with Astro SSR, Tailwind CSS v4, and dynamic Cloudinary image pipelines."
-category: "Publication"
-index: "03"
 tags: ["Astro", "Tailwind", "Cloudinary", "Netlify"]
-imageSrc: "/rmmblog-cardgrid.png"
-delay: 0.3
-liveUrl: "https://remindmatters.netlify.app/"
-githubUrl: "https://github.com/jonk100/astro-starwind"
+cover: "../../assets/projects/rmmblog-cardgrid.png"
+coverAlt: "The re:MindMatters blog, a grid of illustrated articles"
+codeUrl: "https://github.com/jonk100/reMindMatters"
+live:
+  label: "Visit re:MindMatters"
+  url: "https://remindmatters.netlify.app/"
 ---
-import Image from '../../components/ui/primitives/Image.astro';
 
 The re:MindMatters Blog is the public-facing educational arm of the broader MindMatters self-care ecosystem. It serves as a calm, high-performance mental health publication exploring psychology, self-reflection techniques, and mindfulness.
 
 While its companion platform—the **[re:MindMatters Apps](/projects/remind-apps)**—is a highly dynamic, data-driven app (featuring authenticated Supabase sync, custom TipTap rich-text journals, and XState habit tracking), the blog is optimized specifically for **editorial speed, perfect readability, and maximum organic search visibility**.
 
-<Image 
-  src="/rmmblog-pp.png" 
-  alt="re:MindMatters Blog homepage grid layout"
-  frame="light"
-  shape="landscape" 
-/>
+<Image src="rmmblog-pp.png" alt="re:MindMatters Blog homepage grid layout" />
 
 ---
 
@@ -117,11 +111,7 @@ Instead of serving slow, static image paths, the site processes remote image URL
 2. **Format Auto-Conversion**: Image requests are transformed into next-generation, high-compression formats like **WebP** or **AVIF** depending on browser capability.
 3. **Lazy Loading**: Integrated with Astro's native `<Image />` component, images are loaded asynchronously as they approach the user's viewport, preventing Largest Contentful Paint (LCP) degradation.
 
-<Image 
-  src="/rmmblog-categories.png" 
-  alt="re:MindMatters Article Category List Showcase"
-  shape="landscape" 
-/>
+<Image src="rmmblog-categories.png" alt="re:MindMatters Article Category List Showcase" />
 
 ---
 
@@ -162,4 +152,3 @@ If any frontmatter metadata violates these schema constraints, the Astro compile
 The blog is only one half of the mental health platform. The system operates as a unified self-care portal:
 * **The Content Engine**: You are currently reading about the **re:MindMatters Blog**—designed to publish accessible, fast mental health guides.
 * **The Dynamic Center**: Explore the companion application, **[re:MindMatters Apps](/projects/remind-apps)**, which lets users write authenticated, rich-text journals via TipTap, track weekly habits optimistically, and manage robust local UI states with XState.
-* **The Style Blueprint**: Inspect the modular design system and atomic primitives that power these components in the **[Design System Blueprint](/design)**.

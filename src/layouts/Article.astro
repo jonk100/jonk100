@@ -1,0 +1,33 @@
+---
+/** Anything to read: blog posts, glossary words and project write-ups. */
+import Page from './Page.astro';
+import '../styles/article.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lead?: string;
+  back: { href: string; label: string };
+  date?: { iso: string; text: string };
+}
+const { title, description, lead = description, back, date } = Astro.props;
+---
+
+<Page title={`${title} · Jon Krause`} description={description} type="article">
+  <article>
+    <header class="sky inner">
+      <div class:list={['wrap in', !Astro.slots.has('cover') && 'alone']}>
+        <div>
+          <a class="back" href={back.href}>{back.label}</a>
+          <h1 class:list={[title.length > 28 && 'long']}>{title}</h1>
+          <p>{lead}</p>
+          {date && <p class="date"><time datetime={date.iso}>{date.text}</time></p>}
+          {Astro.slots.has('top') && <div class="go"><slot name="top" /></div>}
+        </div>
+        <slot name="cover" />
+      </div>
+    </header>
+    <div class="wrap article"><slot /></div>
+    {Astro.slots.has('after') && <div class="wrap after"><slot name="after" /></div>}
+  </article>
+</Page>

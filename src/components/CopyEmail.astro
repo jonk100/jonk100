@@ -1,0 +1,20 @@
+---
+import { email } from '../site';
+---
+
+<div class="mail">
+  <a href={`mailto:${email}`}>{email}</a>
+  <button class="btn line" id="copy" type="button" data-email={email}>Copy email</button>
+</div>
+<script>
+  const copy = document.getElementById('copy')!;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select the address to copy it';
+    }
+    setTimeout(() => { copy.textContent = 'Copy email'; }, 1800);
+  });
+</script>

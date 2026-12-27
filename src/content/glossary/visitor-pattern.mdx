@@ -137,7 +137,7 @@ The following code demonstrates a classical **GoF Double-Dispatch Visitor Patter
 
 ---
 
-# 1. Elements and Visitor Interfaces (`hierarchy.ts`)
+### 1. Elements and Visitor Interfaces (`hierarchy.ts`)
 
 ```ts
 import { Node, NumericLiteral, BinaryExpression } from "./hierarchy";
@@ -182,7 +182,7 @@ export class BinaryExpression implements Node {
 
 ---
 
-# 2. Creating Standalone Visitors (`visitors.ts`)
+### 2. Creating Standalone Visitors (`visitors.ts`)
 
 We can now implement entirely separate algorithmic systems without altering any code in `hierarchy.ts`.
 
@@ -240,7 +240,7 @@ export class CodePrinterVisitor implements ASTVisitor {
 
 ---
 
-# 3. Executing the System (`index.ts`)
+### 3. Executing the System (`index.ts`)
 
 ```ts
 import { BinaryExpression, NumericLiteral } from "./hierarchy";

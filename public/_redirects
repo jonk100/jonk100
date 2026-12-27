@@ -1,0 +1,8 @@
+/design /other-projects 301
+/design/* /other-projects 301
+/projects /other-projects 301
+/projects/writty /projects/wready 301
+/blog/quest-for-component-previewer-ast /blog 301
+/blog/taming-flexbox-image-frame /blog 301
+/blog/the-silent-astro-prop-overwrite /blog 301
+/blog/triggerus-buttonomorphus-taxonomy-of-a-button /blog 301

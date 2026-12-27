@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { drawChart } from '../../lib/chart';
+import { readChart } from '../../lib/chordsheet/build';
+import { apps } from '../../site';
+import app from '../../assets/site/chordsheet.webp';
+import cards from '../../assets/site/cs-sheet.webp';
+import sheet from '../../assets/site/cs-lead-sheet.webp';
+import slaktrak from '../../assets/site/slaktrak.webp';
+
+const song = `:Verse
+(G G Em Em
+C C D D)x6
+
+:Chorus
+(C Dadd9 Em Em)x2
+
+:Bridge
+(Em Em D D
+Am C D D)x2`;
+---
+
+<Page title="ChordSheet by Jon Krause" description="Type a chord chart as plain text and get something the band can read. Try it in your browser.">
+  <header class="sky inner tuck">
+    <div class="wrap in">
+      <div>
+        <a class="back" href="/#tools">Music tools</a>
+        <h1>ChordSheet</h1>
+        <p>Type a chord chart as plain text. Get something the band can read.</p>
+        <div class="go">
+          {apps.chordsheet
+            ? <><a class="btn" href={apps.chordsheet}>Open ChordSheet</a><p>Nothing to sign up for. Your songs stay in your browser.</p></>
+            : <><a class="btn" href="#try">Try it</a><p>The whole app opens here soon.</p></>}
+        </div>
+      </div>
+      <Image src={app} alt="ChordSheet with a chart typed on the left and shown as chord cards on the right" loading="eager" fetchpriority="high" />
+    </div>
+  </header>
+
+  <section id="try" class="wrap">
+    <h2>Try it here</h2>
+    <div class="try">
+      <div>
+        <label for="text">Change a chord and watch the chart</label>
+        <textarea id="text" data-key="G" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12" set:text={song} />
+        <p class="small">A colon starts a section. Brackets with x2 repeat. Two chords in one bar go together like G_D.</p>
+      </div>
+      <div>
+        <div class="tools">
+          <div class="key" role="group" aria-label="Key">
+            <button class="btn line" id="down" type="button" aria-label="Down a half step">−</button>
+            <b id="key" aria-live="polite">Key of G</b>
+            <button class="btn line" id="up" type="button" aria-label="Up a half step">+</button>
+          </div>
+          <button class="btn line" id="numbers" type="button" aria-pressed="false">Numbers</button>
+          <button class="btn" id="play" type="button">Play</button>
+        </div>
+        <div id="sheet" class="sheet" set:html={drawChart(readChart(song, 'G'))} />
+        <p id="trouble" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap flush">
+    <h2>Two ways to see a chart</h2>
+    <div class="two">
+      <div>
+        <Image class="shot" src={cards} alt="The cards view, with a colored numeral on each chord" />
+        <h3>Cards, for working on it</h3>
+        <p>Green fits the key and red doesn’t. The badge says which step of the key the chord is built on. Drag a card to move the bar.</p>
+      </div>
+      <div>
+        <Image class="shot paper" src={sheet} alt="The page view, a printed lead sheet with handwritten-style chords" />
+        <h3>Page, for playing from it</h3>
+        <p>What you see is what prints. Pick the lettering, the paper size and how many bars go on a line, then save a PDF.</p>
+      </div>
+    </div>
+    <ul class="more">
+      <li><b>Any key</b><p>Move the whole song up or down, or show Nashville numbers so the band can play it in any key.</p></li>
+      <li><b>Chord shapes</b><p>Put a dot after a chord to show how to play it on guitar, ukulele or piano, or write in your own shape.</p></li>
+      <li><b>Take it along</b><p>Save a PDF, a picture, or a file to open on another device. Or send the chords to SlakTrak and hear them.</p></li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it’s built</h2>
+      <div class="facts">
+        <div><h3>The text is the song</h3><p>Dragging a bar rewrites only that bar’s letters in the text. Your comments and spacing stay as you left them, and a chart opens in any text editor.</p></div>
+        <div><h3>One program, three places</h3><p>The same Rust code runs as a Linux desktop app, as a web app made with Dioxus, and in the box on this page. There’s no server holding your songs.</p></div>
+        <div><h3>Shared music theory</h3><p>The parts that know keys, chords and guitar shapes are separate pieces. Chordfinder uses them too, so a fix in one is a fix in both.</p></div>
+        <div><h3>It started in TypeScript</h3><p>I rebuilt it in Rust in December 2026. Along the way it learned to spell chords properly: B7 moved from G to A is C#7, not Db7.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <div class="txt"><h2 class="plain">Next: SlakTrak</h2><p>A place to try out chords before they’re a song.</p><a class="btn" href="/projects/slaktrak">See SlakTrak</a></div>
+      <Image src={slaktrak} alt="SlakTrak showing a chord progression, a harmony wheel and a keyboard" />
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { drawChart } from '../../lib/chart';
+  import { readChart, warmUp } from '../../lib/chordsheet/browser';
+  import { makePlayer } from '../../lib/player';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const text = $<HTMLTextAreaElement>('text');
+  const sheet = $('sheet');
+  const numbers = $<HTMLButtonElement>('numbers');
+  const player = makePlayer(sheet, $<HTMLButtonElement>('play'), 'Play');
+  let semitones = 0;
+  let turn = 0;
+
+  async function read() {
+    const mine = ++turn;
+    player.stop();
+    try {
+      const chart = await readChart(text.value, text.dataset.key!, semitones, numbers.ariaPressed === 'true');
+      // Something newer was typed while this one was being read
+      if (mine !== turn) return;
+      sheet.innerHTML = drawChart(chart);
+      $('key').textContent = `Key of ${chart.key}`;
+      $('trouble').textContent = '';
+      player.refresh();
+    } catch {
+      $('trouble').textContent = 'The chart reader didn’t download. Check your connection, then change something to try again.';
+    }
+  }
+
+  function move(by: number) {
+    // Never further than half an octave from where the song was written
+    semitones = (semitones + by + 17) % 12 - 5;
+    void read();
+  }
+
+  text.addEventListener('focus', () => void warmUp().catch(() => {}), { once: true });
+  text.addEventListener('input', () => void read());
+  $('up').addEventListener('click', () => move(1));
+  $('down').addEventListener('click', () => move(-1));
+  numbers.addEventListener('click', () => {
+    numbers.ariaPressed = String(numbers.ariaPressed !== 'true');
+    void read();
+  });
+  // A browser can bring back what was typed before the page was left
+  if (text.value !== text.defaultValue) void read();
+</script>
+
+<style>
+  .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: var(--gap); align-items: start; }
+  label { display: block; font-weight: 700; margin-bottom: 10px; }
+  textarea { width: 100%; min-height: 330px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); padding: 14px 16px; font: 500 18px/1.55 var(--mono); resize: vertical; }
+  .try .small { margin-top: 10px; }
+  @media (max-width: 820px) {
+    .try { grid-template-columns: 1fr; }
+    textarea { min-height: 0; }
+  }
+</style>

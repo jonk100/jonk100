@@ -1,7 +1,8 @@
 {
   "name": "jonk100",
   "type": "module",
-  "version": "0.0.1",
+  "version": "2.0.0",
+  "private": true,
   "engines": {
     "node": ">=22.12.0"
   },
@@ -9,31 +10,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "test": "playwright test",
-    "test:ui": "playwright test --ui",
-    "generate:icons": "tsx src/design/scripts/generate-icons.ts"
+    "check": "astro check",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@astrojs/mdx": "^6.0.3",
-    "astro": "^6.4.8",
-    "dezign8": "file:src/design",
-    "sharp": "^0.35.3",
-    "slugify": "^1.6.9"
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/react": "^5.0.7",
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/svelte": "^8.1.2",
-    "@astrojs/vue": "^6.0.1",
-    "@axe-core/playwright": "^4.12.1",
-    "@playwright/test": "^1.61.1",
-    "chromium-bidi": "^16.0.1",
-    "happy-dom": "^20.10.6",
-    "playwright": "^1.61.1",
-    "tsx": "^4.23.0",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,88 @@
+---
+/** Every page: the head, the jksongs.com bar at the top, and the footer. */
+import { Font, Image } from 'astro:assets';
+import logo from '../assets/site/logo-white.webp';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+}
+const { title, description, type = 'website' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+const address = new URL(path, Astro.site);
+const picture = new URL('/og.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0c1030" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={address} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:alt" content="Jon Krause: I write songs and scripts, and build the tools I write them with." />
+    <meta property="og:site_name" content="Jon Krause" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-page" preload />
+    <Font cssVariable="--font-sky" preload />
+    <Font cssVariable="--font-title" preload />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <header class="bar-top">
+      <div class="wrap in">
+        <a class="name" href="/">Jon Krause</a>
+        <nav class="links" id="links" aria-label="Main">
+          <a href="/#tools">Music tools</a>
+          <a href="/#script">Scripts</a>
+          <a href="/#toon">Roofdust</a>
+          <a href="/#learn">Learn Rust</a>
+          <a href="/blog">Blog</a>
+          <a href="/#hi">Say hi</a>
+        </nav>
+        <a class="cta" href="https://jksongs.com">Hear the song</a>
+        <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <Image src={logo} alt="jonk100" width={184} />
+        <span>© {new Date().getFullYear()} Jon Krause</span>
+        <a href="/other-projects">Other projects</a>
+        <a href="/glossary">Glossary</a>
+        <a href="https://github.com/jonk100">GitHub</a>
+        <a href="https://jksongs.com">jksongs.com</a>
+      </div>
+    </footer>
+    <script>
+      const burger = document.getElementById('burger')!;
+      const links = document.getElementById('links')!;
+      const show = (open: boolean) => {
+        links.classList.toggle('show', open);
+        burger.setAttribute('aria-expanded', String(open));
+      };
+      burger.addEventListener('click', () => show(!links.classList.contains('show')));
+      links.addEventListener('click', () => show(false));
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !links.classList.contains('show')) return;
+        show(false);
+        burger.focus();
+      });
+    </script>
+  </body>
+</html>

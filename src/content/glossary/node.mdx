@@ -180,7 +180,7 @@ The following code illustrates how custom **Node Classes** are declared in objec
 
 ---
 
-# 1. Defining Node Structures (`nodes.ts`)
+### 1. Defining Node Structures (`nodes.ts`)
 
 ```ts
 /**
@@ -208,7 +208,7 @@ export class BinaryExpression implements Node {
 
 ---
 
-# 2. Processing Nodes via Evaluator (`interpreter.ts`)
+### 2. Processing Nodes via Evaluator (`interpreter.ts`)
 
 ```ts
 import { Node, NumericLiteral, BinaryExpression } from "./nodes";
@@ -245,7 +245,7 @@ export function evaluate(node: Node): number {
 
 ---
 
-# 3. Generating and Executing Nodes (`index.ts`)
+### 3. Generating and Executing Nodes (`index.ts`)
 
 ```ts
 import { BinaryExpression, NumericLiteral } from "./nodes";

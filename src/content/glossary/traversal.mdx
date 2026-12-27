@@ -146,7 +146,7 @@ The following code implements a working **AST Traversal Engine** that walks an e
 
 ---
 
-# 1. Defining the Nodes and Visitor Interfaces (`ast.ts`)
+### 1. Defining the Nodes and Visitor Interfaces (`ast.ts`)
 
 ```ts
 export type ASTNode = Program | BinaryExpression | NumericLiteral;
@@ -179,7 +179,7 @@ export interface Visitor {
 
 ---
 
-# 2. The Traversal Engine (`traverse.ts`)
+### 2. The Traversal Engine (`traverse.ts`)
 
 ```ts
 import { ASTNode, Visitor } from "./ast";
@@ -219,7 +219,7 @@ export function traverse(node: ASTNode, visitor: Visitor): void {
 
 ---
 
-# 3. Executing a Traversal Walk (`index.ts`)
+### 3. Executing a Traversal Walk (`index.ts`)
 
 ```ts
 import { Program, BinaryExpression, NumericLiteral } from "./ast";

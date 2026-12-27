@@ -2,13 +2,13 @@
 title: "Lights, Camera, AST: Building a Remark Plugin That Speaks Screenplay"
 description: "How I taught a markdown parser to understand INT., EXT., and CHARACTER cues — and why building a custom remark plugin was the only real answer."
 pubDate: 2026-05-31
+frontPage: true
 tags: ["Astro", "Remark", "MDX", "Screenwriting", "AST", "Unified"]
-imageSrc: "/writty-markdown-screenplay-formatter-editor.png"
 ---
 
 I write screenplays. I also write code. For a long time those two facts lived in separate rooms of my brain, and I was fine with that.
 
-Then, as I built [my personal writing workbench in Astro](/projects/writty), I realised it'd be nice to just type out a scene on the fly when it comes to me. No bulky software. It could live right alongside my character and location research, my outlines, and  my beat board. I'd never seen a screenplay written in markdown before, but it seemed like a perfect fit for my workflow.
+Then, as I built [my personal writing workbench in Astro](/projects/wready), I realised it'd be nice to just type out a scene on the fly when it comes to me. No bulky software. It could live right alongside my character and location research, my outlines, and  my beat board. I'd never seen a screenplay written in markdown before, but it seemed like a perfect fit for my workflow.
 
 The long way would be to write components for each kind of line in a screenplaym, then style the components, then write out each component each line. Courier New, 12 pt, single-spaced for the document. SceneHeadings are one and a half inches from the left edge of the paper, dialogue two and a half inches, etc. Each type of line has rules. A slugline would look like a slugline and an action like an action. But it's a lot of typing:
 

@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import Table from '../../components/Table.astro';
+
+export async function getStaticPaths() {
+  const words = await getCollection('glossary');
+  return words.map((word) => ({
+    params: { slug: word.id },
+    // Entries also name words that have no page yet
+    props: { word, related: words.filter(({ id }) => word.data.related.includes(id)) },
+  }));
+}
+const { word, related } = Astro.props;
+const { title, description, definition } = word.data;
+const { Content } = await render(word);
+---
+
+<Article title={title} description={description} lead={definition} back={{ href: '/glossary', label: 'Glossary' }}>
+  <Content components={{ table: Table }} />
+  {related.length > 0 && (
+    <p slot="after">Related: {related.map(({ id, data }, i) => <>{i > 0 && ', '}<a href={`/glossary/${id}`}>{data.title}</a></>)}</p>
+  )}
+</Article>

@@ -126,7 +126,7 @@ Below is a functional **IR-to-Assembly Code Generator in TypeScript**. It picks 
 
 ---
 
-# 1. The Intermediate Representation Contract (`ir.ts`)
+### 1. The Intermediate Representation Contract (`ir.ts`)
 
 ```ts
 export interface TACInstruction {
@@ -140,7 +140,7 @@ export interface TACInstruction {
 
 ---
 
-# 2. The Assembly Generator (`codegen.ts`)
+### 2. The Assembly Generator (`codegen.ts`)
 
 This class simulates a basic register allocation model using two physical CPU registers: `RAX` and `RBX`. It maps the abstract string keys from the IR directly to physical hardware steps.
 
@@ -206,7 +206,7 @@ export class X86CodeGenerator {
 
 ---
 
-# 3. Running the Compiler Backend (`index.ts`)
+### 3. Running the Compiler Backend (`index.ts`)
 
 ```ts
 import { TACInstruction } from "./ir";

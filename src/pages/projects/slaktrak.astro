@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { drawChart } from '../../lib/chart';
+import { readChart } from '../../lib/chordsheet/build';
+import { apps } from '../../site';
+import app from '../../assets/site/slaktrak.webp';
+import nigel from '../../assets/site/nigel.webp';
+
+const start = ['G', 'Em', 'C', 'D'];
+const palette = [['G', 'I'], ['Am', 'ii'], ['Bm', 'iii'], ['C', 'IV'], ['D', 'V'], ['Em', 'vi'], ['F#dim', 'vii°']];
+---
+
+<Page title="SlakTrak by Jon Krause" description="A place to try out chords before they’re a song. Line up a progression, put bass and drums under it, and take it with you as MIDI or a chart.">
+  <header class="sky inner tuck">
+    <div class="wrap in">
+      <div>
+        <a class="back" href="/#tools">Music tools</a>
+        <h1>SlakTrak</h1>
+        <p>A place to try out chords before they’re a song.</p>
+        <div class="go">
+          {apps.slaktrak
+            ? <><a class="btn" href={apps.slaktrak}>Open SlakTrak</a><p>Nothing to sign up for. Your sketch stays in your browser.</p></>
+            : <><a class="btn" href="#try">Try some chords</a><p>The whole app opens here soon.</p></>}
+        </div>
+      </div>
+      <Image src={app} alt="SlakTrak showing a chord progression, a harmony wheel and a keyboard" loading="eager" fetchpriority="high" />
+    </div>
+  </header>
+
+  <section id="try" class="wrap">
+    <h2>Line up some chords</h2>
+    <p class="lead">These seven chords all belong to the key, so any order works. Press one to add it, then play the line.</p>
+    <div id="palette" class="palette" data-chords={palette.map(([chord]) => chord).join(' ')}>
+      {palette.map(([chord, numeral]) => <button type="button" data-chord={chord}><b>{chord}</b><span>{numeral}</span></button>)}
+    </div>
+    <div class="tools">
+      <div class="key" role="group" aria-label="Key">
+        <button class="btn line" id="down" type="button" aria-label="Down a half step">−</button>
+        <b id="key" aria-live="polite">Key of G</b>
+        <button class="btn line" id="up" type="button" aria-label="Up a half step">+</button>
+      </div>
+      <button class="btn line" id="undo" type="button">Take one off</button>
+      <button class="btn" id="play" type="button">Play</button>
+    </div>
+    <div id="sheet" class="sheet" data-start={start.join(' ')} set:html={drawChart(readChart(start.join(' '), 'G'))} />
+    <p id="trouble" role="status"></p>
+    <p class="small">This is a taste with one guitar. In SlakTrak the same line gets a bass player, a drummer and a rhythm you choose.</p>
+  </section>
+
+  <section class="wrap flush">
+    <h2>What’s in it</h2>
+    <ul class="more first">
+      <li><b>A band</b><p>Eight chord sounds, five basses and four drum kits, each with its own volume. The bass can follow the kick, walk, or play a rhythm you draw.</p></li>
+      <li><b>A groove</b><p>A step grid up to four bars long, with fills, swing, strum speed and a little human looseness.</p></li>
+      <li><b>Colors</b><p>Every chord shows its step of the key. Green fits the key and red doesn’t, the same as in ChordSheet.</p></li>
+      <li><b>Voicings</b><p>Move the same chord around: root, 1st, 2nd, drop 2, spread, or let it pick the smoothest change.</p></li>
+      <li><b>A way out</b><p>Save a MIDI file with chords, bass and drums on their own tracks, or send the chords to ChordSheet and print them.</p></li>
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it’s built</h2>
+      <div class="facts">
+        <div><h3>Most of the band is code</h3><p>Two of the drum kits use recorded samples. Every other sound is made while you listen, with the browser’s own audio tools.</p></div>
+        <div><h3>It talks to ChordSheet</h3><p>A song goes back and forth between the two with its key and tempo. If something had to be simplified on the way, SlakTrak says what.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <div class="txt"><h2 class="plain">Next: Her Majesty’s Displeasure</h2><p>A series about two MI5 agents who are told to break up The Beatles.</p><a class="btn" href="/projects/hmd">Meet Nigel and Clive</a></div>
+      <Image src={nigel} alt="MI5 agent Nigel Finch in a raincoat on a London street" />
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { drawChart } from '../../lib/chart';
+  import { readChart } from '../../lib/chordsheet/browser';
+  import { makePlayer } from '../../lib/player';
+
+  const MOST = 8;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const sheet = $('sheet');
+  const palette = $('palette');
+  const pads = [...palette.querySelectorAll<HTMLButtonElement>('button')];
+  const undo = $<HTMLButtonElement>('undo');
+  const player = makePlayer(sheet, $<HTMLButtonElement>('play'), 'Play');
+  let line = sheet.dataset.start!.split(' ');
+  let semitones = 0;
+  let turn = 0;
+
+  async function draw(hearLast = false) {
+    const mine = ++turn;
+    player.stop();
+    undo.disabled = !line.length;
+    pads.forEach((pad) => { pad.disabled = line.length >= MOST; });
+    try {
+      const chart = await readChart(line.join(' '), 'G', semitones, false);
+      const names = await readChart(palette.dataset.chords!, 'G', semitones, false);
+      if (mine !== turn) return;
+      sheet.innerHTML = drawChart(chart);
+      names.sections[0].bars.forEach(({ chords: [chord] }, i) => {
+        if ('root' in chord) pads[i].querySelector('b')!.textContent = chord.root + chord.quality;
+      });
+      $('key').textContent = `Key of ${chart.key}`;
+      $('trouble').textContent = '';
+      player.refresh();
+      if (hearLast) sheet.querySelector<HTMLElement>('.bar:last-child')?.click();
+    } catch {
+      $('trouble').textContent = 'The chord reader didn’t download. Check your connection, then try again.';
+    }
+  }
+
+  function move(by: number) {
+    semitones = (semitones + by + 17) % 12 - 5;
+    void draw();
+  }
+
+  palette.addEventListener('click', (event) => {
+    const pad = (event.target as Element).closest<HTMLElement>('button');
+    if (!pad) return;
+    line = [...line, pad.dataset.chord!];
+    void draw(true);
+  });
+  undo.addEventListener('click', () => {
+    line = line.slice(0, -1);
+    void draw();
+  });
+  $('up').addEventListener('click', () => move(1));
+  $('down').addEventListener('click', () => move(-1));
+</script>
+
+<style>
+  .palette { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin: 28px 0 30px; }
+  .palette button { display: grid; gap: 6px; justify-items: center; padding: 16px 4px 14px; border: 2px solid var(--ink); background: var(--marker); color: var(--ink); font: 500 16px/1 var(--font-page); cursor: pointer; }
+  .palette button:hover { background: var(--paper); }
+  .palette button:disabled { background: none; color: var(--soft); border-color: var(--soft); cursor: default; }
+  .palette b { font-size: clamp(20px, 2.3vw, 30px); font-weight: 800; letter-spacing: -.02em; }
+  .small { margin-top: 18px; }
+  @media (max-width: 820px) { .palette { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

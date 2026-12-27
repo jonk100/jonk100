@@ -155,7 +155,7 @@ Below is a functional **Recursive Descent Parser in TypeScript**. It consumes a 
 
 ---
 
-# 1. Types & Code Architecture (`parser.ts`)
+### 1. Types & Code Architecture (`parser.ts`)
 
 ```ts
 export type Token =
@@ -245,7 +245,7 @@ export class Parser {
 
 ---
 
-# 2. Execution Scenario (`index.ts`)
+### 2. Execution Scenario (`index.ts`)
 
 ```ts
 import { Parser, Token } from "./parser";
@@ -269,7 +269,7 @@ console.log(JSON.stringify(resultAST, null, 2));
 
 ---
 
-# 3. Structural Output AST
+### 3. Structural Output AST
 
 Because our parser handles priority structural binding, the multiplication token (`*`) is evaluated deeper down the tree branch, ensuring proper operational nesting:
 

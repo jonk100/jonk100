@@ -111,7 +111,7 @@ The IR flattens the code into a linear sequence of instructions, closely mirrori
 
 ## Common Forms of Intermediate Representation
 
-IR comes in several shapes depending on what the compiler needs to do. Many modern compilers use a layered approach (High-level IR $\rightarrow$ Mid-level IR $\rightarrow$ Low-level IR).
+IR comes in several shapes depending on what the compiler needs to do. Many modern compilers use a layered approach (High-level IR → Mid-level IR → Low-level IR).
 
 ### 1. Three-Address Code (TAC)
 
@@ -220,7 +220,7 @@ Below is a minimal **AST-to-IR Compiler Phase in TypeScript**. It demonstrates h
 
 ---
 
-# 1. AST Definition (The Input) (`ast.ts`)
+### 1. AST Definition (The Input) (`ast.ts`)
 
 ```ts
 // A simplified AST from our parser
@@ -247,7 +247,7 @@ export interface Literal {
 
 ---
 
-# 2. IR Data Structures (`ir.ts`)
+### 2. IR Data Structures (`ir.ts`)
 
 ```ts
 // The flat instruction format for our Intermediate Representation
@@ -262,7 +262,7 @@ export interface TACInstruction {
 
 ---
 
-# 3. The IR Generator (The Flattener) (`generator.ts`)
+### 3. The IR Generator (The Flattener) (`generator.ts`)
 
 This class visits the deeply nested AST and unwinds it into a flat array of instructions, generating temporary variables (`t0`, `t1`) along the way.
 
@@ -328,7 +328,7 @@ export class IRGenerator {
 
 ---
 
-# 4. Usage and Output (`index.ts`)
+### 4. Usage and Output (`index.ts`)
 
 ```ts
 import { BinaryExpr } from "./ast";

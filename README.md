@@ -1,40 +1,39 @@
-# Jon Krause — Portfolio & Creative Lab
+# Jon Krause's developer site
 
-Welcome to the source code for my personal portfolio, blog, glossary, and design system playground. I enjoy building tools and systems that help me write, teach, and create more efficiently.
+The source of Jon's portfolio: songs, scripts, and the tools to write them with. It also holds a blog and a glossary of programming words.
 
-## 🚀 Tech Stack
+- **Playable charts.** The chart on the front page, and the ones you can change on the ChordSheet and SlakTrak pages, are read by ChordSheet's own Rust code, compiled to WebAssembly. A small guitar written in JavaScript plays them.
+- **Plain pages.** Built with [Astro](https://astro.build) into static files. Only the charts, the phone menu and the "Copy email" button need JavaScript.
+- **The look** is shared with [jksongs.com](https://jksongs.com): its night sky at the top and bottom, and a white lead sheet between them.
 
-- **Framework**: [Astro](https://astro.build/)
-- **Language**: TypeScript
-- **Styling**: Vanilla CSS (Custom Design System with tokens and variants)
-- **Content**: Markdown / MDX via Astro Content Collections
-- **Testing**: Playwright & Vitest
+## Run it
 
-## ✨ Features
+You need Node 22.12 or newer and [pnpm](https://pnpm.io).
 
-- **Custom Design System**: A meticulously crafted, utility-free design system separated into tokens (primitives) and variants (semantic classes).
-- **Smooth Page Transitions**: Leverages Astro's View Transitions API for app-like navigation and shared element transitions across pages.
-- **Accessible Components**: Custom built UI primitives (like CheckboxGroups, Multiselects, and Dialogs) ensuring keyboard and screen-reader accessibility.
-- **Optimized SEO**: Fully configured for discoverability with Open Graph tags, Schema.org JSON-LD, automated sitemaps, and strict canonical URLs.
-- **Dynamic Content Architecture**: Separate content collections for Projects, Blog Posts, Design Documentation, and Glossary Terms.
-
-## 🛠️ Local Development
-
-All commands are run from the root of the project:
-
-| Command | Action |
+| Command | What it does |
 | :--- | :--- |
-| `pnpm install` | Installs dependencies |
-| `pnpm dev` | Starts local dev server at `localhost:4321` |
-| `pnpm build` | Builds the production site to `./dist/` |
-| `pnpm preview` | Previews your build locally |
-| `pnpm test` | Runs Playwright tests |
+| `pnpm install` | Gets what the site needs |
+| `pnpm dev` | Shows the site at `http://localhost:4321` and updates it as files change |
+| `pnpm build` | Builds the site into `dist/` |
+| `pnpm preview` | Shows the built site |
+| `pnpm check` | Checks the code for mistakes |
+| `pnpm test` | Checks the built site in Chrome: every page at four widths, accessibility, links, and the charts. Run `pnpm build` first |
 
-## 📁 Project Structure
+## Where things are
 
-- `src/components/`: Reusable Astro components (UI primitives, portfolio sections).
-- `src/content/`: MDX and Markdown files for blogs, projects, and design documentation.
-- `src/layouts/`: Base page layouts containing global SEO metadata.
-- `src/styles/`: The core design system architecture (tokens, variants, global styles).
-- `src/pages/`: Astro routing pages.
-- `public/`: Static assets like images and `robots.txt`.
+| Path | What's there |
+| :--- | :--- |
+| `src/pages/` | The front page, project pages, "Other projects", blog, glossary, and the "not found" page |
+| `src/content/` | Blog posts, glossary words and project write-ups, as MDX |
+| `src/site.ts` | The contact address and the addresses of live apps. A page shows an app's "Open" button once it has an address here |
+| `src/styles/` | `site.css` is the whole look; `article.css` is for reading pages |
+| `src/lib/chart.ts`, `player.ts` | Draw a chart and play it |
+| `src/lib/chordsheet/` | ChordSheet's chart reader. The `chordsheet_embed*` files are generated: don't edit them |
+| `public/_redirects` | Where addresses from the earlier site lead |
+| `wrangler.jsonc` | Cloudflare settings |
+
+The chart reader comes from the private MusicRepos repository. To update it, run this there:
+
+```bash
+scripts/build-chordsheet-embed ../jonk100/src/lib/chordsheet
+```

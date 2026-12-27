@@ -1,0 +1,9 @@
+{
+  // Cloudflare settings for dev.jksongs.com: the built site, as plain files
+  "name": "dev-jksongs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

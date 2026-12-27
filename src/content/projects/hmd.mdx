@@ -1,28 +1,20 @@
 ---
 title: "Her Majesty's Displeasure"
 description: "A series bible and pitch deck for an original screenplay about a covert MI5 operation to break up The Beatles."
-category: "Screenplay"
-index: "02"
 tags: ["Creative Writing", "Worldbuilding", "Web Design"]
-imageSrc: "/hmd-nigel-clive-2.png"
-delay: 0.2
-liveUrl: "https://hmd-bible.netlify.app/"
+cover: "../../assets/projects/hmd-nigel-clive-2.png"
+coverAlt: "MI5 agents Nigel Finch and Clive Barrow"
+live:
+  label: "Read the series bible"
+  url: "https://hmd-bible.netlify.app/"
 ---
-import Image from '../../components/ui/primitives/Image.astro';
-import Prose from '../../components/ui/content/Prose.astro';
 
-<Prose>
 [Her Majesty's Displeasure](https://hmd-bible.netlify.app/) is a six-part limited series script I wrote about a covert, completely bungled MI5 campaign authorized by an insulted Prince Philip to quietly fracture The Beatles.  
-</Prose>
 
 The script is a dark cocktail of creative influences. It leans on the soul-crushing bureaucratic melancholy of Steven Conrad, the deadpan visual symmetry of Wes Anderson, the high-velocity, linguistic panic of Armando Iannucci, and the slow, causal "residue" of Vince Gilligan and the Coen brothers.  
 
 It started with Prince Philip. In my mind, Philip has always been a genuinely strange guy—a man trapped in a gilded cage, obsessed with order but utterly powerless to stop the changing tide of culture. I was watching The Crown when I stumbled down a historical rabbit hole and discovered that John Lennon actually returned his MBE to the Palace in 1969. He included a cheeky note protesting Britain's involvement in global conflicts, ending it with a complaint about his single 'Cold Turkey' slipping down the charts. The collision of those two facts—Philip’s rigid, fragile pride and Lennon’s flippant, anti-establishment cheek—sparked the entire premise.
-<Image 
-  src="/hmd-nigel-and-clive.png" 
-  alt="MI5 Operatives Nigel and Clive" 
-  shape="landscape" 
-/>
+<Image src="hmd-nigel-and-clive.png" alt="MI5 Operatives Nigel and Clive" />
 
 ## Component-Driven Storytelling
 
@@ -64,11 +56,7 @@ Traditional pitch decks are a nightmare to maintain. You alter a character's psy
 
 I fed the data into modular Astro components like `<CharacterCard>` and `<EpisodeTimeline>` and `<TensionBarGraph />`, and after a few days of dumb mistakes and tinkering, I had a functional, data-driven pitch deck that would update itself if I had to rewrite a scene or move some things around. I just had to write, and writing is fun for me.
 
-<Image 
-  src="/hmd-satirical-core.png" 
-  alt="Episode Timeline Component" 
-  shape="landscape" 
-/>
+<Image src="hmd-satirical-core.png" alt="Episode Timeline Component" />
 
 But the real magic, for me, was translating the script’s primary thematic conflicts into code. Turning the rigid, inherited power of the state versus the chaotic, earned influence of rock 'n' roll directly into a visual system.  The layout relies on a strict aesthetic dichotomy to tell the story through screen real estate, utilizing CSS to enforce the tone.
 
