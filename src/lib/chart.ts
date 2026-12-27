@@ -31,7 +31,7 @@ function draw(mark: Mark): string {
 }
 
 function drawBar(bar: Bar, last: boolean): string {
-  const classes = ['bar', bar.open && 'open', bar.close && 'close', last && !bar.close && 'end', bar.chords.length > 1 && 'split'];
+  const classes = ['bar', bar.open && 'open', bar.close && 'close', last && !bar.close && 'end', last && 'row-end', bar.chords.length > 1 && 'split'];
   const names = bar.chords.map(name).join(' ') || 'an empty bar';
   const times = bar.close && bar.times ? ` ×${bar.times}` : '';
   // The label starts with what the bar shows, so people can also say it to press it
@@ -39,11 +39,13 @@ function drawBar(bar: Bar, last: boolean): string {
     + `<span class="in-bar">${bar.chords.map(draw).join(' ')}</span>${times && ` <span class="times">${times.trim()}</span>`}</button>`;
 }
 
-/** A chart always has 4 bars on a line, on every screen. */
+/** A chart always has 4 bars on a line, on every screen. How often a repeat is played stands after
+    its line, so then every line leaves room for it and the bars still line up. */
 export function drawChart(chart: Chart): string {
+  const room = chart.sections.some(({ bars }) => bars.some((bar) => bar.close && bar.times)) ? ' room' : '';
   return chart.sections.map(({ name, bars }) => {
     const row = bars.map((bar, i) => drawBar(bar, (i + 1) % 4 === 0 || i === bars.length - 1)).join('');
     const mark = name && `<span class="mark">${safe(name)}</span>`;
-    return `<div class="part">${mark}<div class="bars">${row}</div></div>`;
+    return `<div class="part">${mark}<div class="bars${room}">${row}</div></div>`;
   }).join('');
 }

@@ -117,3 +117,22 @@ test('every chart has 4 bars on a line, on a computer and a phone', async ({ pag
     }
   }
 });
+
+test('how often a repeat is played stands after its line, inside the page', async ({ page }) => {
+  for (const [path, where] of [['/', '#chart'], ['/projects/chordsheet', '#sheet']]) {
+    for (const width of [1360, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const places = await page.locator(`${where} .times`).evaluateAll((all) => all.map((times) => {
+        const [mark, bar] = [times.getBoundingClientRect(), times.closest('.bar')!.getBoundingClientRect()];
+        return { gap: mark.left - bar.right, level: mark.top > bar.top && mark.bottom < bar.bottom, right: mark.right };
+      }));
+      expect(places.length).toBeGreaterThan(0);
+      for (const { gap, level, right } of places) {
+        expect(gap, `${path} at ${width}px`).toBeGreaterThanOrEqual(3);
+        expect(level).toBe(true);
+        expect(right, `${path} at ${width}px`).toBeLessThanOrEqual(width - 8);
+      }
+    }
+  }
+});

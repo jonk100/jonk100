@@ -22,6 +22,10 @@
   Why: same as the chord sheet app.
   Done when: it opens there and `src/site.ts` has the address.
   Depends on: Publish the site at dev.jksongs.com
+- [ ] Publish Chordfinder at dev.jksongs.com/chordfinder
+  Why: it has the shared look now and works on phones and computers, but only on Jon's computer.
+  Done when: Jon is happy with it, it opens there, `src/site.ts` has the address, and the front page shows it with a picture instead of "Coming next".
+  Depends on: Publish the site at dev.jksongs.com
 - [ ] Publish Resonance at dev.jksongs.com/resonance
   Why: the front page says it opens soon.
   Done when: the course opens there and `src/site.ts` has the address.
