@@ -8,11 +8,20 @@ import habits from '../assets/site/rmm-habits.webp';
 import lion from '../assets/site/throughlion.webp';
 ---
 
-<Page title="Other projects · Jon Krause" description="Things Jon Krause has built that aren’t about songs or scripts: CSSMen, re:MindMatters, Throughlion and tools for his own computers.">
+<Page title="Other projects · Jon Krause" description="Things Jon Krause has built that aren’t about songs or scripts: Niri Settings, Shell Telemetry, Patchbay, CSSMen, re:MindMatters and Throughlion.">
   <header class="sky inner"><div class="wrap in alone"><div><h1>Other projects</h1><p>Things I’ve built that aren’t about songs or scripts.</p></div></div></header>
 
+  <section class="wrap">
+    <h2>Computer tools</h2>
+    <ul class="more first">
+      <li><b>Niri Settings</b><p>The settings app that niri, a Linux desktop, doesn’t come with. Click to change things instead of editing a text file. Written in Rust.</p><span class="state">Not public yet</span></li>
+      <li><b>Shell Telemetry</b><p>Keeps a history of every command run on my computers, and says whether I ran it or an AI did.</p><span class="state">Not public yet</span></li>
+      <li><b>Patchbay</b><p>One shared memory and to-do list for all the AI tools I work with.</p><span class="state">Private</span></li>
+    </ul>
+  </section>
+
   <section class="wrap men">
-    <Image src={cssmen} alt="The CSSMen mascot: a masked superhero in a rainbow beret, holding a palette and a paintbrush" loading="eager" />
+    <Image src={cssmen} alt="The CSSMen mascot: a masked superhero in a rainbow beret, holding a palette and a paintbrush" />
     <div class="txt">
       <h2 class="plain">CSSMen</h2>
       <p class="lead">A squad of small tools for making the parts of a web page that are easier to see than to type.</p>
@@ -55,15 +64,6 @@ import lion from '../assets/site/throughlion.webp';
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="wrap">
-    <h2>For my own computers</h2>
-    <ul class="more first">
-      <li><b>Niri Settings</b><p>The settings app that niri, a Linux desktop, doesn’t come with. Click to change things instead of editing a text file. Written in Rust.</p><span class="state">Not public yet</span></li>
-      <li><b>Shell Telemetry</b><p>Keeps a history of every command run on my computers, and says whether I ran it or an AI did.</p><span class="state">Not public yet</span></li>
-      <li><b>Patchbay</b><p>One shared memory and to-do list for all the AI tools I work with.</p><span class="state">Private</span></li>
-    </ul>
   </section>
 </Page>
 

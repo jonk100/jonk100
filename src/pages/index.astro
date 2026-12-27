@@ -38,7 +38,7 @@ const person = {
 
 <Page
   title="Jon Krause: songs, scripts, and the tools to write them"
-  description="Jon Krause writes songs and scripts and builds the tools to write them with: ChordSheet, SlakTrak, wReady, and a course that teaches Rust with sound."
+  description="Jon Krause writes songs and scripts and builds the tools to write them with: a chord sheet app, SlakTrak, wReady, and a course that teaches Rust with sound."
 >
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
 
@@ -63,20 +63,20 @@ const person = {
   <section id="tools" class="wrap">
     <h2>Music tools</h2>
     <div class="work">
-      <Image class="shot" src={chordsheet} alt="ChordSheet with a chart typed on the left and shown as chord cards on the right" />
+      <Image class="shot" src={chordsheet} alt="The chord sheet app with a chart typed on the left and shown as chord cards on the right" />
       <div class="txt">
-        <h3>ChordSheet</h3>
+        <h3>An untitled chord sheet app</h3>
         <p>Type a chord chart as plain text and see it as cards or as a printed page. Drag bars around, change the key, switch to Nashville numbers, and save a PDF for the band.</p>
         <p class="small">Written in Rust. It read the chart at the top of this page.</p>
-        {apps.chordsheet && <a class="btn" href={apps.chordsheet}>Open ChordSheet</a>}
-        <a class:list={['btn', apps.chordsheet && 'line']} href="/projects/chordsheet">{apps.chordsheet ? 'How it works' : 'Try ChordSheet'}</a>
+        {apps.chordsheet && <a class="btn" href={apps.chordsheet}>Open the app</a>}
+        <a class:list={['btn', apps.chordsheet && 'line']} href="/projects/chordsheet">{apps.chordsheet ? 'How it works' : 'Try it'}</a>
       </div>
     </div>
     <div class="work">
       <Image class="shot" src={slaktrak} alt="SlakTrak showing a chord progression, a harmony wheel and a keyboard" />
       <div class="txt">
         <h3>SlakTrak</h3>
-        <p>A place to try out chords before they’re a song. Line up a progression, put bass and drums under it, then take it to your recording software as MIDI or to ChordSheet as a chart.</p>
+        <p>A place to try out chords before they’re a song. Line up a progression, put bass and drums under it, then take it to your recording software as MIDI or to the chord sheet app as a chart.</p>
         {apps.slaktrak && <a class="btn" href={apps.slaktrak}>Open SlakTrak</a>}
         <a class:list={['btn', apps.slaktrak && 'line']} href="/projects/slaktrak">{apps.slaktrak ? 'How it works' : 'See SlakTrak'}</a>
       </div>

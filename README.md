@@ -2,7 +2,7 @@
 
 The source of Jon's portfolio: songs, scripts, and the tools to write them with. It also holds a blog and a glossary of programming words.
 
-- **Playable charts.** The chart on the front page, and the ones you can change on the ChordSheet and SlakTrak pages, are read by ChordSheet's own Rust code, compiled to WebAssembly. A small guitar written in JavaScript plays them.
+- **Playable charts.** The chart on the front page, and the ones you can change on the chord sheet app and SlakTrak pages, are read by ChordSheet's own Rust code, compiled to WebAssembly. A small guitar written in JavaScript plays them.
 - **Plain pages.** Built with [Astro](https://astro.build) into static files. Only the charts, the phone menu and the "Copy email" button need JavaScript.
 - **The look** is shared with [jksongs.com](https://jksongs.com): its night sky at the top and bottom, and a white lead sheet between them.
 

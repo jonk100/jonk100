@@ -21,20 +21,20 @@ C C D D)x6
 Am C D D)x2`;
 ---
 
-<Page title="ChordSheet by Jon Krause" description="Type a chord chart as plain text and get something the band can read. Try it in your browser.">
+<Page title="An untitled chord sheet app · Jon Krause" description="Type a chord chart as plain text and get something the band can read. Try it in your browser.">
   <header class="sky inner tuck">
     <div class="wrap in">
       <div>
         <a class="back" href="/#tools">Music tools</a>
-        <h1>ChordSheet</h1>
+        <h1>An untitled chord sheet app</h1>
         <p>Type a chord chart as plain text. Get something the band can read.</p>
         <div class="go">
           {apps.chordsheet
-            ? <><a class="btn" href={apps.chordsheet}>Open ChordSheet</a><p>Nothing to sign up for. Your songs stay in your browser.</p></>
+            ? <><a class="btn" href={apps.chordsheet}>Open the app</a><p>Nothing to sign up for. Your songs stay in your browser.</p></>
             : <><a class="btn" href="#try">Try it</a><p>The whole app opens here soon.</p></>}
         </div>
       </div>
-      <Image src={app} alt="ChordSheet with a chart typed on the left and shown as chord cards on the right" loading="eager" fetchpriority="high" />
+      <Image src={app} alt="The app with a chart typed on the left and shown as chord cards on the right" loading="eager" fetchpriority="high" />
     </div>
   </header>
 
@@ -93,6 +93,11 @@ Am C D D)x2`;
         <div><h3>It started in TypeScript</h3><p>I rebuilt it in Rust in December 2026. Along the way it learned to spell chords properly: B7 moved from G to A is C#7, not Db7.</p></div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap why">
+    <h2>Why I made it</h2>
+    <div class="txt"><p class="lead">I’d used apps and websites like this before, but I wanted complete control over it, and I wanted to keep my music on my own computer instead of somewhere else.</p></div>
   </section>
 
   <section class="next">

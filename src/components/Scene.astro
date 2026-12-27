@@ -1,0 +1,18 @@
+---
+/**
+ * A screenplay scene, from text in wReady's own format: each line starts with s- (where and when),
+ * a- (action), c- (who speaks), p- (how they say it) or d- (what they say).
+ */
+interface Props { text: string; label: string }
+const { text, label } = Astro.props;
+const kinds = { s: 'where', a: 'action', c: 'who', p: 'manner', d: 'says' } as const;
+const lines = text.split('\n').filter((line) => line.trim()).map((line) => {
+  const kind = kinds[line[0] as keyof typeof kinds];
+  if (!kind || line[1] !== '-') throw new Error(`Not a screenplay line: ${line}`);
+  return { kind, words: line.slice(2).trim() };
+});
+---
+
+<div class="scene" role="group" aria-label={label}>
+  {lines.map(({ kind, words }) => <p class={kind}>{words}</p>)}
+</div>
