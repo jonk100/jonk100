@@ -9,7 +9,8 @@ export interface Bar {
   chords: Mark[];
   open: boolean;
   close: boolean;
-  times: number | null;
+  /** How often to play the repeat. A page can put its own word here, such as N */
+  times: number | string | null;
   /** Bars to play, each with its equal parts, each as MIDI notes */
   play: number[][][];
 }
@@ -54,7 +55,11 @@ function drawPart({ chords }: Bar, at: number, classes: string[] = [], style = '
 }
 
 const playTimes = (bar: Bar) => (bar.close && bar.times ? `×${bar.times}` : '');
-const hasRoom = (chart: Chart) => (chart.sections.some(({ lines }) => lines.some((line) => line.some(playTimes))) ? ' room' : '');
+/** Room after every line for the longest ×6 or ×100 */
+const hasRoom = (chart: Chart) => {
+  const longest = Math.max(0, ...chart.sections.flatMap(({ lines }) => lines.flat().map((bar) => playTimes(bar).length)));
+  return longest > 2 ? ' room more-room' : longest ? ' room' : '';
+};
 const isWide = ({ chords: [mark] }: Bar) => mark && 'sign' in mark && mark.sign === '%%';
 
 function drawBar(bar: Bar, last: boolean): string {

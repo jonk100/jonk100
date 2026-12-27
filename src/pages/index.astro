@@ -16,15 +16,13 @@ import roofdust from '../assets/site/roofdust.webp';
 import roofdustLogo from '../assets/site/roofdust-logo.webp';
 import twilight from '../assets/site/twilight.webp';
 
-const song = `:Verse
-(G G Em Em
-C C D D)x6
-:Chorus
-(C Dadd9 Em Em)x2
-:Bridge
-(Em Em D D
-Am C D D)x2`;
-const chart = readChart(song, 'G');
+const song = `(E E A A
+E E B B
+E E A A
+E B E E)x2`;
+const chart = readChart(song, 'E');
+// Played as many times as you like, so its repeat says ×N
+for (const bar of chart.sections[0].lines.flat()) if (bar.times) bar.times = 'N';
 
 const posts = (await getCollection('blog', ({ data }) => data.frontPage))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
@@ -40,25 +38,27 @@ const person = {
 
 <Page
   title="Jon Krause: songs, scripts, and the tools to write them"
-  description="Jon Krause writes songs and scripts and builds the tools to write them with: a chord sheet app, SlakTrak, wReady, and a course that teaches Rust with sound."
+  description="Little things Jon Krause made on the computer to help plan and organize music, thoughts and writings: a chord sheet app, SlakTrak, wReady, and more."
 >
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
 
-  <header class="sky">
+  <header class="sky wide">
     <div class="wrap in">
       <div>
-        <h1>I write songs and scripts, and build the tools I write them with.</h1>
+        <!-- Jon's own words. -->
+        <h1>Sometimes I make little things on the computer to help me plan and organize my music, thoughts, writings, and whatever else I’m messing around with.</h1>
+        <p>For example, when I was out jamming more often I built a little program to make printable chord sheets of my songs to give to other musicians. Enjoy below or <a href="https://github.com/jonk100">check me out on GitHub</a>.</p>
         <div class="go">
           <button class="btn" id="play" type="button">Play the chart</button>
-          <p>“Save the World, Kids”, or press any bar to hear one chord.</p>
+          <p>“Crashed Mummy”, or press any bar to hear one chord.</p>
         </div>
       </div>
       <Image class="face" src={jon} alt="Jon in a rainbow shirt, leaning back on tiled steps with an acoustic guitar" loading="eager" fetchpriority="high" />
     </div>
   </header>
 
-  <section class="wrap chart" aria-label="A playable chord chart of Save the World, Kids">
-    <div class="song"><b>Save the World, Kids</b><span>Jon Krause</span><span>Key of {chart.key}, 120 beats a minute</span></div>
+  <section class="wrap chart" aria-label="A playable chord chart of Crashed Mummy">
+    <div class="song"><b>Crashed Mummy</b><span>Jon Krause</span><span>Key of {chart.key}</span></div>
     <div id="chart" set:html={drawChart(chart)} />
   </section>
 
@@ -151,7 +151,7 @@ const person = {
       <Image src={twilight} alt="Jon playing acoustic guitar barefoot on a beach rug under a deep indigo and pink twilight sky" />
       <div class="txt">
         <h2 class="plain title">Hi, I’m Jon.</h2>
-        <p>I write songs and play guitar. The song at the top is out January 7, 2027. <a href="https://jksongs.com">Hear it at jksongs.com</a>.</p>
+        <p>I write songs and play guitar. The song “Save the World, Kids” is out January 7, 2027. <a href="https://jksongs.com">Hear it at jksongs.com</a>.</p>
         <p>Have a project, a role or a question? Send me a note.</p>
         <CopyEmail />
       </div>

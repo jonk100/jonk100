@@ -7,7 +7,8 @@ const said = async (page: Page) => (await bars(page).evaluateAll((all) => all.ma
 test('the front page chart plays, and stops', async ({ page }) => {
   await page.goto('/');
   const play = page.locator('#play');
-  await expect(bars(page, '#chart')).toHaveCount(20);
+  await expect(bars(page, '#chart')).toHaveCount(16);
+  await expect(page.locator('#chart .times')).toHaveText('×N');
   await play.click();
   await expect(play).toHaveText('Stop');
   await expect(bars(page, '#chart').first()).toHaveClass(/\bon\b/);
@@ -20,7 +21,7 @@ test('the front page chart plays, and stops', async ({ page }) => {
 
 test('pressing one bar plays only that chord', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Play Dadd9' }).click();
+  await page.getByRole('button', { name: 'Play A' }).first().click();
   await expect(page.locator('#chart .on')).toHaveCount(1);
   await expect(page.locator('#chart .on')).toHaveCount(0);
   await expect(page.locator('#play')).toHaveText('Play the chart');

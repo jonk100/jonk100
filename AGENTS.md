@@ -19,6 +19,7 @@ Jon isn't a programmer: explain what you did in plain words. `README.md` says ho
 It comes from jksongs.com, so the two sites feel like one.
 
 - **Sky** (`.sky`): deep navy, peach Shrikhand headlines, Nunito text. Only the top bar, page headers, the "Hi, I'm Jon" section and the footer.
+- **The front page's hero has two kinds of text, no more:** the big sentence and one size of small text. It is wider than the rest of the page (`.sky.wide`) (Jon, 2026-12-27).
 - **Page:** white with navy ink, set in Bricolage Grotesque. Section names sit in a box like a rehearsal mark. Peach is the highlighter.
 - **Color bands** break up long pages. One idea per band.
 - Reuse the classes in `site.css` before adding any. A style only one page needs goes in that page's `<style>`.
