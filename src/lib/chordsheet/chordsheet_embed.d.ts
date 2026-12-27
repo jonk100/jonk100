@@ -2,16 +2,16 @@
 /* eslint-disable */
 
 /**
- * Reads `source`, written in `key`, and moves it by `semitones`. With `numbers`, chords become
- * Nashville numbers. The README describes the JSON.
+ * Reads `source`, written in `key`, and moves it by `semitones`. `names` is `letters`,
+ * `numbers`, or `numerals`. The README describes the JSON.
  */
-export function chart(source: string, key: string, semitones: number, numbers: boolean): string;
+export function chart(source: string, key: string, semitones: number, names: string): string;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly chart: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number];
+    readonly chart: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

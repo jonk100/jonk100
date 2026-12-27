@@ -99,8 +99,8 @@ const palette = [['G', 'I'], ['Am', 'ii'], ['Bm', 'iii'], ['C', 'IV'], ['D', 'V'
     undo.disabled = !line.length;
     pads.forEach((pad) => { pad.disabled = line.length >= MOST; });
     try {
-      const chart = await readChart(line.join(' '), 'G', semitones, false);
-      const names = await readChart(palette.dataset.chords!, 'G', semitones, false);
+      const chart = await readChart(line.join(' '), 'G', semitones, 'letters');
+      const names = await readChart(palette.dataset.chords!, 'G', semitones, 'letters');
       if (mine !== turn) return;
       sheet.innerHTML = drawChart(chart);
       names.sections[0].lines.flat().forEach(({ chords: [chord] }, i) => {

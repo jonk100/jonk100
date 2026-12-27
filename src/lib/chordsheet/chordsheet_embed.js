@@ -1,32 +1,34 @@
 /* @ts-self-types="./chordsheet_embed.d.ts" */
 
 /**
- * Reads `source`, written in `key`, and moves it by `semitones`. With `numbers`, chords become
- * Nashville numbers. The README describes the JSON.
+ * Reads `source`, written in `key`, and moves it by `semitones`. `names` is `letters`,
+ * `numbers`, or `numerals`. The README describes the JSON.
  * @param {string} source
  * @param {string} key
  * @param {number} semitones
- * @param {boolean} numbers
+ * @param {string} names
  * @returns {string}
  */
-export function chart(source, key, semitones, numbers) {
+export function chart(source, key, semitones, names) {
     let deferred5_0;
     let deferred5_1;
     try {
-        const val3 = +semitones;
-        const val4 = +numbers;
-        let ptr0, len0, ptr1, len1;
+        const val4 = +semitones;
+        let ptr0, len0, ptr1, len1, ptr2, len2;
         try {
             ptr0 = passStringToWasm0(source, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len0 = WASM_VECTOR_LEN;
             ptr1 = passStringToWasm0(key, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(names, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
         } catch (e) {
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
             if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
             if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
             throw e;
         }
-        const ret = wasm.chart(ptr0, len0, ptr1, len1, val3, val4);
+        const ret = wasm.chart(ptr0, len0, ptr1, len1, val4, ptr2, len2);
         deferred5_0 = ret[0];
         deferred5_1 = ret[1];
         return getStringFromWasm0(ret[0], ret[1]);

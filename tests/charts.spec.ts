@@ -36,26 +36,30 @@ test('ChordSheet reads what is typed, in any key', async ({ page }) => {
   await page.locator('#up').click();
   await expect(page.locator('#key')).toHaveText('Key of A');
   expect(await said(page)).toEqual(['A', 'C#7', 'F#m', 'E/G#', 'Dmaj7', 'A E', 'repeat', 'an empty bar']);
-  await page.locator('#numbers').click();
-  await expect(page.locator('#numbers')).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(async () => (await said(page))[0]).toBe('1');
-  await page.locator('#numbers').click();
+  const names = page.getByRole('group', { name: 'Show chords as' });
+  await names.getByRole('button', { name: 'Numbers' }).click();
+  await expect.poll(() => said(page)).toEqual(['1', '37', '6-', '5/7', '4maj7', '1 5', 'repeat', 'an empty bar']);
+  await names.getByRole('button', { name: 'Numerals' }).click();
+  await expect.poll(() => said(page)).toEqual(['I', 'III7', 'vi', 'V/7', 'IVmaj7', 'I V', 'repeat', 'an empty bar']);
+  await expect(names.locator('[aria-pressed=true]')).toHaveText(['Numerals']);
+  await names.getByRole('button', { name: 'Chords' }).click();
+  await expect.poll(async () => (await said(page))[0]).toBe('A');
   for (let i = 0; i < 12; i++) await page.locator('#down').click();
   await expect(page.locator('#key')).toHaveText('Key of A');
 });
 
 test('a split bar gives every chord its part, in both views', async ({ page }) => {
   await page.goto('/projects/chordsheet');
-  await page.locator('#text').fill('G Em|D Em|D|Em Em|D|Em|D\nG__D_Em G_D__Em G_D_Em_ F#m7b5__B7_E');
+  await page.locator('#text').fill('G Em|D Em|D|Em Em|D|Em|D\nG__D_Em G_D__Em G_D_Em_ F#m7b5__B7_E\nG_D_r4_Em');
   const parts = (where: string) => page.locator(where).evaluateAll((all) => all.map((bar) => {
     const widths = [...bar.children].map((part) => part.getBoundingClientRect().width);
     return widths.map((width) => Math.round(width / widths.reduce((sum, w) => sum + w, 0) * 100));
   }));
   const third = [33, 33, 33];
-  const expected = [[100], [50, 50], third, [25, 25, 25, 25], [50, 25, 25], [25, 50, 25], [25, 25, 50], [50, 25, 25]];
+  const expected = [[100], [50, 50], third, [25, 25, 25, 25], [50, 25, 25], [25, 50, 25], [25, 25, 50], [50, 25, 25], [25, 25, 25, 25]];
   for (const width of [1360, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const [view, bar, letters] of [['Page', '.in-bar', '.in-bar > span > span'], ['Cards', '.inside', '.beat > :last-child']]) {
+    for (const [view, bar, letters] of [['Page', '.in-bar', '.in-bar > span > span'], ['Cards', '.inside', '.beat > *']]) {
       await page.getByRole('button', { name: view, exact: true }).click();
       await expect.poll(() => parts(bar), `${view} at ${width}px`).toEqual(expected);
       const gaps = await page.locator(letters).evaluateAll((all) => all.slice(1).flatMap((chord, i) => {
@@ -64,6 +68,39 @@ test('a split bar gives every chord its part, in both views', async ({ page }) =
       }));
       expect(Math.min(...gaps), `${view} at ${width}px`).toBeGreaterThan(0);
     }
+  }
+});
+
+test('a chord with half the bar is as big as one alone, in both views', async ({ page }) => {
+  await page.goto('/projects/chordsheet');
+  await page.locator('#text').fill('G G_D G__D_Em G_D__Em');
+  for (const [view, letters] of [['Page', '.in-bar > span > span'], ['Cards', '.beat > *']]) {
+    await page.getByRole('button', { name: view, exact: true }).click();
+    const sizes = () => page.locator(letters).evaluateAll((all) => {
+      const each = all.map((one) => parseFloat(getComputedStyle(one).fontSize));
+      return each.map((size) => (size === each[0] ? 'full' : size < each[0] ? 'small' : 'big'));
+    });
+    await expect.poll(sizes, view).toEqual(['full', 'full', 'full', 'full', 'small', 'small', 'small', 'full', 'small']);
+  }
+});
+
+test('Colors gives each step of the key its own color, in both views', async ({ page }) => {
+  await page.goto('/projects/chordsheet');
+  await page.locator('#text').fill('G Am B7 C D Em F#dim G/B N.C.');
+  for (const [view, letters] of [['Page', '.in-bar > span > span'], ['Cards', '.beat > *']]) {
+    await page.getByRole('button', { name: view, exact: true }).click();
+    const inks = () => page.locator(letters).evaluateAll((all) => all.map((one) => getComputedStyle(one).color));
+    await expect.poll(async () => new Set(await inks()).size, view).toBe(1);
+    const plain = (await inks())[0];
+    await page.locator('#colors').click();
+    await expect(page.locator('#colors')).toHaveAttribute('aria-pressed', 'true');
+    const colored = await inks();
+    expect(new Set(colored.slice(0, 7)).size, view).toBe(7);
+    expect(colored[7]).toBe(colored[0]);
+    expect(colored[8]).toBe(plain);
+    const { violations } = await new AxeBuilder({ page }).include('#try').analyze();
+    expect(violations).toEqual([]);
+    await page.locator('#colors').click();
   }
 });
 
@@ -97,12 +134,11 @@ test('Cards shows how each chord fits the key, plays, and keeps the marks after 
   await page.locator('#play').click();
 
   await page.locator('#text').fill('G B7');
-  await expect(cards.last()).toHaveAccessibleName('Play III B7, outside the key');
-  await expect(page.locator('#sheet .degree')).toHaveText(['I', 'III']);
-  // A number already says the step
-  await page.locator('#numbers').click();
-  await expect(cards.last()).toHaveAccessibleName('Play 37, outside the key');
-  await expect(page.locator('#sheet .degree')).toHaveCount(0);
+  await expect(cards.last()).toHaveAccessibleName('Play B7, outside the key');
+  // A numeral takes the place of the name
+  await page.getByRole('button', { name: 'Numerals' }).click();
+  await expect(cards.last()).toHaveAccessibleName('Play III7, outside the key');
+  await expect(cards).toHaveText(['I', 'III7']);
   await page.getByRole('button', { name: 'Page', exact: true }).click();
   await expect(bars(page)).toHaveCount(2);
 });

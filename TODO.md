@@ -38,5 +38,6 @@
 
 ## Done
 
+- [x] Show chords as names, numbers or numerals, with colors by scale degree, on the chord sheet app page
 - [x] Add a Cards | Page switch to the chart people can change on the chord sheet app page
 - [x] Rebuild the portfolio in the jksongs.com look, music first

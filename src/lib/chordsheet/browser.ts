@@ -1,6 +1,6 @@
 /** Runs ChordSheet's chart reader in the browser. It downloads the first time a chart is read. */
 import wasm from './chordsheet_embed_bg.wasm?url';
-import type { Chart } from '../chart';
+import type { Chart, Names } from '../chart';
 
 let ready: Promise<typeof import('./chordsheet_embed.js')> | undefined;
 
@@ -17,7 +17,7 @@ export function warmUp() {
   return ready;
 }
 
-export async function readChart(source: string, key: string, semitones: number, numbers: boolean): Promise<Chart> {
+export async function readChart(source: string, key: string, semitones: number, names: Names): Promise<Chart> {
   const { chart } = await warmUp();
-  return JSON.parse(chart(source, key, semitones, numbers));
+  return JSON.parse(chart(source, key, semitones, names));
 }
