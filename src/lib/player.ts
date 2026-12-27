@@ -55,7 +55,7 @@ export function makePlayer(sheet: HTMLElement, button: HTMLButtonElement, label:
   let sounding: AudioScheduledSourceNode[] = [];
   let playing = false;
 
-  const bars = () => [...sheet.querySelectorAll<HTMLElement>('.bar')];
+  const bars = () => [...sheet.querySelectorAll<HTMLElement>('[data-play]')];
   const later = (what: () => void, seconds: number) => timers.push(window.setTimeout(what, seconds * 1000));
   const face = () => { button.innerHTML = playing ? `${STOP}Stop` : PLAY + label; };
 
@@ -119,7 +119,7 @@ export function makePlayer(sheet: HTMLElement, button: HTMLButtonElement, label:
   }
 
   sheet.addEventListener('click', (event) => {
-    const bar = (event.target as Element).closest<HTMLElement>('.bar');
+    const bar = (event.target as Element).closest<HTMLElement>('[data-play]');
     if (!bar) return;
     stop();
     strum(playOf(bar)[0]?.[0] ?? [], start().currentTime + .02, false, .6);

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const bars = (page: Page, where = '#sheet') => page.locator(`${where} .bar`);
@@ -41,6 +42,69 @@ test('ChordSheet reads what is typed, in any key', async ({ page }) => {
   await page.locator('#numbers').click();
   for (let i = 0; i < 12; i++) await page.locator('#down').click();
   await expect(page.locator('#key')).toHaveText('Key of A');
+});
+
+test('a split bar gives every chord its part, in both views', async ({ page }) => {
+  await page.goto('/projects/chordsheet');
+  await page.locator('#text').fill('G Em|D Em|D|Em Em|D|Em|D\nG__D_Em G_D__Em G_D_Em_ F#m7b5__B7_E');
+  const parts = (where: string) => page.locator(where).evaluateAll((all) => all.map((bar) => {
+    const widths = [...bar.children].map((part) => part.getBoundingClientRect().width);
+    return widths.map((width) => Math.round(width / widths.reduce((sum, w) => sum + w, 0) * 100));
+  }));
+  const third = [33, 33, 33];
+  const expected = [[100], [50, 50], third, [25, 25, 25, 25], [50, 25, 25], [25, 50, 25], [25, 25, 50], [50, 25, 25]];
+  for (const width of [1360, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [view, bar, letters] of [['Page', '.in-bar', '.in-bar > span > span'], ['Cards', '.inside', '.beat > :last-child']]) {
+      await page.getByRole('button', { name: view, exact: true }).click();
+      await expect.poll(() => parts(bar), `${view} at ${width}px`).toEqual(expected);
+      const gaps = await page.locator(letters).evaluateAll((all) => all.slice(1).flatMap((chord, i) => {
+        const [before, here] = [all[i], chord].map((one) => { const range = document.createRange(); range.selectNodeContents(one); return range.getBoundingClientRect(); });
+        return Math.abs(before.bottom - here.bottom) < 4 ? [here.left - before.right] : [];
+      }));
+      expect(Math.min(...gaps), `${view} at ${width}px`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('a line holds 4 bars, and a new line of text starts a new one', async ({ page }) => {
+  await page.goto('/projects/chordsheet');
+  await page.locator('#text').fill('G C D Em G C\nAm');
+  const lengths = (row: string) => page.locator(row).evaluateAll((all) => all.map((line) => line.children.length));
+  await expect.poll(() => lengths('#sheet .bars')).toEqual([4, 2, 1]);
+  await page.getByRole('button', { name: 'Cards' }).click();
+  await expect.poll(() => lengths('#sheet .card-row')).toEqual([4, 2, 1]);
+});
+
+test('Cards shows how each chord fits the key, plays, and keeps the marks after the line', async ({ page }) => {
+  await page.goto('/projects/chordsheet');
+  await page.getByRole('button', { name: 'Cards' }).click();
+  const cards = page.locator('#sheet .card');
+  await expect(cards).toHaveCount(20);
+  await expect(page.getByRole('button', { name: 'Page', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  for (const width of [1360, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const places = await page.locator('#sheet .times').evaluateAll((all) => all.map((times) => {
+      const [mark, card, sheet] = [times, times.closest('.card')!, times.closest('.cards')!].map((one) => one.getBoundingClientRect());
+      return mark.left > card.right && mark.right < sheet.right && mark.top > card.top && mark.bottom < card.bottom;
+    }));
+    expect(places, `at ${width}px`).toEqual([true, true, true]);
+  }
+  const { violations } = await new AxeBuilder({ page }).include('#try').analyze();
+  expect(violations).toEqual([]);
+  await page.locator('#play').click();
+  await expect(cards.first()).toHaveClass(/\bon\b/);
+  await page.locator('#play').click();
+
+  await page.locator('#text').fill('G B7');
+  await expect(cards.last()).toHaveAccessibleName('Play III B7, outside the key');
+  await expect(page.locator('#sheet .degree')).toHaveText(['I', 'III']);
+  // A number already says the step
+  await page.locator('#numbers').click();
+  await expect(cards.last()).toHaveAccessibleName('Play 37, outside the key');
+  await expect(page.locator('#sheet .degree')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Page', exact: true }).click();
+  await expect(bars(page)).toHaveCount(2);
 });
 
 test('ChordSheet shows odd text safely', async ({ page }) => {

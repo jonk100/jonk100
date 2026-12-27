@@ -103,13 +103,13 @@ const palette = [['G', 'I'], ['Am', 'ii'], ['Bm', 'iii'], ['C', 'IV'], ['D', 'V'
       const names = await readChart(palette.dataset.chords!, 'G', semitones, false);
       if (mine !== turn) return;
       sheet.innerHTML = drawChart(chart);
-      names.sections[0].bars.forEach(({ chords: [chord] }, i) => {
+      names.sections[0].lines.flat().forEach(({ chords: [chord] }, i) => {
         if ('root' in chord) pads[i].querySelector('b')!.textContent = chord.root + chord.quality;
       });
       $('key').textContent = `Key of ${chart.key}`;
       $('trouble').textContent = '';
       player.refresh();
-      if (hearLast) sheet.querySelector<HTMLElement>('.bar:last-child')?.click();
+      if (hearLast) sheet.querySelector<HTMLElement>('.bars:last-child .bar:last-child')?.click();
     } catch {
       $('trouble').textContent = 'The chord reader didn’t download. Check your connection, then try again.';
     }
