@@ -4,7 +4,7 @@ Jon isn't a programmer: explain what you did in plain words. `README.md` says ho
 
 ## Rules
 
-- **This repository is public, and pushing `base` publishes.** Netlify builds `base` for jonk100.netlify.app. Commit freely, but push only when Jon has agreed to publish.
+- **This repository is public, and the site is live at https://dev.jksongs.com** (Cloudflare Worker `dev-jksongs`, since 2026-12-28). To publish: commit, `pnpm build && wrangler deploy`, push `base`, then look at the live page. Publish only what Jon has asked for or agreed to. jonk100.netlify.app only forwards there (`netlify.toml`).
 - On the site, ChordSheet is called **"An untitled chord sheet app"** (Jon, 2026-12-27), or "the chord sheet app" inside a sentence. Code, folders and the address keep `chordsheet`.
 - A chord sheet always has **4 bars on a line**, on every screen (Jon, 2026-12-27). A test checks this.
 - The charts follow the app: a new line of text starts a new line, `_` or `|` splits a bar, and an extra `_` holds a chord longer (`G__D_Em`). `drawChart` is the app's Page view and `drawCards` its Cards view, with the app's own colors. A chord with at least half of its bar is as big as one alone. Chords are shown as names, numbers or numerals, one at a time, and `.sheet.colored` colors them by the step of the key.

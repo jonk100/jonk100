@@ -1,0 +1,7 @@
+# The site lives at https://dev.jksongs.com (Cloudflare, see wrangler.jsonc).
+# Netlify only sends visitors of the old address, jonk100.netlify.app, to the same page there.
+[[redirects]]
+  from = "/*"
+  to = "https://dev.jksongs.com/:splat"
+  status = 301
+  force = true

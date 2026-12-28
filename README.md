@@ -30,7 +30,8 @@ You need Node 22.12 or newer and [pnpm](https://pnpm.io).
 | `src/lib/chart.ts`, `player.ts` | Draw a chart and play it |
 | `src/lib/chordsheet/` | ChordSheet's chart reader. The `chordsheet_embed*` files are generated: don't edit them |
 | `public/_redirects` | Where addresses from the earlier site lead |
-| `wrangler.jsonc` | Cloudflare settings |
+| `wrangler.jsonc` | Cloudflare settings for dev.jksongs.com. `pnpm build && wrangler deploy` publishes |
+| `netlify.toml` | Sends the old address, jonk100.netlify.app, to dev.jksongs.com |
 
 The chart reader comes from the private MusicRepos repository. To update it, run this there:
 
