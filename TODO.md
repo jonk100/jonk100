@@ -31,6 +31,10 @@
   Done when: the course opens there and `src/site.ts` has the address.
   Depends on: Publish the site at dev.jksongs.com
 
+- [ ] Show SovereignAmp, EmoAmp and JSynth100 with pictures on the plugins page
+  Why: they're only listed by name, because their windows have wrong or overlapping labels (EmoAmp and SovereignAmp keep text in slots REAPER doesn't have, 1024 and up).
+  Done when: the labels are fixed in the plugins and all three have a picture in `src/assets/plugins/`.
+  Blocked by: Jon's go-ahead to change the plugins.
 - [ ] Link to Niri Settings and Shell Telemetry
   Why: both lead "Other projects" but say "Not public yet".
   Done when: both repositories are public and the page links to them.
@@ -38,6 +42,7 @@
 
 ## Done
 
+- [x] Give the plugins their own page with pictures
 - [x] Show chords as names, numbers or numerals, with colors by scale degree, on the chord sheet app page
 - [x] Add a Cards | Page switch to the chart people can change on the chord sheet app page
 - [x] Rebuild the portfolio in the jksongs.com look, music first

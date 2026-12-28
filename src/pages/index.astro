@@ -6,6 +6,10 @@ import CopyEmail from '../components/CopyEmail.astro';
 import { drawChart } from '../lib/chart';
 import { readChart } from '../lib/chordsheet/build';
 import { apps, day, seriesBible } from '../site';
+import green from '../assets/plugins/green-machine.webp';
+import ironbass from '../assets/plugins/ironbass.webp';
+import velocitykit from '../assets/plugins/velocitykit.webp';
+import rider from '../assets/plugins/vocal-rider.webp';
 import jon from '../assets/site/jon.webp';
 import chordsheet from '../assets/site/chordsheet.webp';
 import slaktrak from '../assets/site/slaktrak.webp';
@@ -83,10 +87,22 @@ const person = {
         <a class:list={['btn', apps.slaktrak && 'line']} href="/projects/slaktrak">{apps.slaktrak ? 'How it works' : 'See SlakTrak'}</a>
       </div>
     </div>
+    <div class="work">
+      <div class="four">
+        <Image src={green} alt="Green Machine, a guitar pedal plugin" />
+        <Image src={velocitykit} alt="VelocityKit, a drum kit plugin seen from above" />
+        <Image src={ironbass} alt="IronBass, a bass guitar plugin with a fretboard" />
+        <Image src={rider} alt="Vocal Rider, a mixing plugin with a graph of a voice’s level" />
+      </div>
+      <div class="txt">
+        <h3>Plugins</h3>
+        <p>Amps, basses, drums and mixing tools I made for REAPER, the program I record music in. There are 20 so far.</p>
+        <a class="btn" href="/projects/plugins">See the plugins</a>
+      </div>
+    </div>
     <ul class="more">
       <li><b>Chordfinder</b><p>Tap a guitar neck or a piano and it names the chord you’re holding.</p><span class="state">Coming next</span></li>
       <li><b>Practice</b><p>A practice log for any instrument.</p><span class="state">In the works</span></li>
-      <li><b>Plugins</b><p>Amps, synths, drums and mixing tools, including SovereignAmp, IronBass, JSynth100 and Vocal Rider.</p><span class="state">In the works</span></li>
     </ul>
   </section>
 

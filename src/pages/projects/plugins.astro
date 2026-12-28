@@ -1,0 +1,105 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import bass5 from '../../assets/plugins/5frontbass.webp';
+import debess from '../../assets/plugins/debess.webp';
+import drumsane from '../../assets/plugins/drumsane.webp';
+import drumseq from '../../assets/plugins/drumseq.webp';
+import gainMatch from '../../assets/plugins/gain-match.webp';
+import green from '../../assets/plugins/green-machine.webp';
+import ironbass from '../../assets/plugins/ironbass.webp';
+import kstation from '../../assets/plugins/kstation.webp';
+import analyzer from '../../assets/plugins/mix-analyzer.webp';
+import sweeten from '../../assets/plugins/sweeten.webp';
+import tapedelay from '../../assets/plugins/tapedelay2.webp';
+import toneslant from '../../assets/plugins/toneslant.webp';
+import velocitykit from '../../assets/plugins/velocitykit.webp';
+import rider from '../../assets/plugins/vocal-rider.webp';
+
+type Plugin = [name: string, picture: ImageMetadata, alt: string, text: string];
+
+const groups: { title: string; plugins: Plugin[] }[] = [
+  { title: 'Guitar and bass', plugins: [
+    ['Green Machine', green, 'Green Machine, a green pedal with knobs for overdrive, tone and level', 'Seven versions of the Tube Screamer pedal, starting with the 1979 original. Each one tells you what makes it different.'],
+    ['IronBass', ironbass, 'IronBass, with a fretboard showing the note being played above a row of knobs', 'An electric bass with no recordings in it. The strings, pickups and speakers are all worked out in code as it plays.'],
+    ['5frontbass', bass5, '5frontbass, with sections for articulation, pickups, amp and effects above a fretboard', 'Another bass made the same way, played with a finger, a pick or a slap.'],
+  ] },
+  { title: 'Drums', plugins: [
+    ['VelocityKit', velocitykit, 'VelocityKit, a drum kit seen from above with the kick and snare lit up', 'A 19-piece kit that needs one recording of each drum. It works out the softer hits itself.'],
+    ['DrumSeq', drumseq, 'DrumSeq, a grid with a drum on each row and a beat marked in orange and blue', 'A step grid for writing beats, 14 drums by up to 32 steps. It plays VelocityKit.'],
+    ['DrumSane', drumsane, 'DrumSane, with a colored bar for each family of drums and a curve on the right', 'Sets how soft and how loud each drum can get, then adds accents, swing and a bit of human timing.'],
+  ] },
+  { title: 'Mixing', plugins: [
+    ['Vocal Rider', rider, 'Vocal Rider, with a graph of the voice’s level and the changes made to it', 'Turns a vocal up and down phrase by phrase, like a hand on the fader.'],
+    ['Mix Analyzer', analyzer, 'Mix Analyzer, with a list of checks lit green and amber beside a graph of the sound', 'Checks loudness, peaks, stereo and low end, and says in plain words what to fix.'],
+    ['Gain Match', gainMatch, 'Gain Match, with loudness bars for before and after', 'Makes before and after equally loud, so you hear what an effect does and not just that it’s louder.'],
+  ] },
+];
+
+const ports: Plugin[] = [
+  ['DeBess', debess, 'DeBess, with four knobs and two level meters', 'Softens harsh S sounds.'],
+  ['kStation', kstation, 'kStation, with six knobs and two level meters', 'A small, real-sounding room for vocals.'],
+  ['Sweeten', sweeten, 'Sweeten, with one knob and two level meters', 'One knob of warmth.'],
+  ['TapeDelay2', tapedelay, 'TapeDelay2, with six knobs and two level meters', 'A tape echo that wobbles.'],
+  ['ToneSlant', toneslant, 'ToneSlant, with two knobs and two level meters', 'Tilts the whole sound darker or brighter.'],
+];
+---
+
+<Page title="Plugins by Jon Krause" description="Amps, basses, drums and mixing tools Jon Krause made for recording music in REAPER, with pictures.">
+  <header class="sky inner">
+    <div class="wrap in alone">
+      <div>
+        <a class="back" href="/#tools">Music tools</a>
+        <h1>Plugins</h1>
+        <p>Instruments, effects and mixing tools I made for REAPER, the program I record music in. They can’t be downloaded yet.</p>
+      </div>
+    </div>
+  </header>
+
+  {groups.map(({ title, plugins }, group) => (
+    <section class:list={['wrap', group && 'flush']}>
+      <h2>{title}</h2>
+      <ul class="shots">
+        {plugins.map(([name, picture, alt, text]) => (
+          <li><div class="pic"><Image src={picture} alt={alt} widths={[420, 840]} sizes="(max-width: 820px) 92vw, 420px" /></div><h3>{name}</h3><p>{text}</p></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Airwindows, with a window</h2>
+      <p class="lead"><a href="https://www.airwindows.com/">Airwindows</a> is Chris Johnson’s big collection of free effects. I rewrote five of them for REAPER and gave them knobs and meters.</p>
+      <ul class="shots">
+        {ports.map(([name, picture, alt, text]) => (
+          <li><div class="pic"><Image src={picture} alt={alt} widths={[420, 840]} sizes="(max-width: 820px) 92vw, 420px" /></div><h3>{name}</h3><p>{text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>And a few more</h2>
+    <ul class="more first">
+      <li><b>SovereignAmp</b><p>A tube guitar amp with five speaker cabinets.</p><span class="state">Works</span></li>
+      <li><b>EmoAmp</b><p>A guitar amp for 2000s emo and pop-punk, with settings for five bands.</p><span class="state">Works</span></li>
+      <li><b>JSynth100</b><p>A simple synth that teaches you how synths work while you play it.</p><span class="state">Works</span></li>
+      <li><b>Spectral Ducker</b><p>Makes room for a voice by turning down only the parts of the music that get in its way.</p><span class="state">Still testing</span></li>
+      <li><b>Reference A/B</b><p>Switches between your mix and songs you love, at the same loudness.</p><span class="state">Still testing</span></li>
+      <li><b>SpotRepair</b><p>Fixes a mouth click or a guitar squeak in an otherwise good take.</p><span class="state">Still testing</span></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) var(--gap); margin: 0; padding: 0; list-style: none; }
+  .pic { display: grid; align-items: center; aspect-ratio: 5 / 3; border-radius: 10px; overflow: hidden; background: #14161c; }
+  .pic img { width: 100%; height: 100%; object-fit: contain; }
+  .shots h3 { font-size: 28px; margin-top: 16px; }
+  .shots p { margin-top: 8px; max-width: 30em; }
+  .lead + .shots { margin-top: 40px; }
+  @media (max-width: 820px) { .shots { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .shots { grid-template-columns: 1fr; } }
+</style>

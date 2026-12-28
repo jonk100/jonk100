@@ -6,7 +6,7 @@ const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const pages = [...sitemap.matchAll(/<loc>https:\/\/dev\.jksongs\.com(.*?)<\/loc>/g)].map(([, path]) => path || '/');
 
 test('the sitemap lists the main pages', () => {
-  expect(pages).toEqual(expect.arrayContaining(['/', '/blog', '/glossary', '/other-projects', '/projects/chordsheet', '/projects/slaktrak', '/projects/wready']));
+  expect(pages).toEqual(expect.arrayContaining(['/', '/blog', '/glossary', '/other-projects', '/projects/chordsheet', '/projects/plugins', '/projects/slaktrak', '/projects/wready']));
 });
 
 for (const path of [...pages, '/404']) {
