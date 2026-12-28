@@ -5,7 +5,7 @@
 export const email = 'jk@jksongs.com';
 
 export const apps: Record<'chordsheet' | 'slaktrak' | 'chordfinder' | 'resonance' | 'cssmen', string | undefined> = {
-  chordsheet: undefined,
+  chordsheet: 'https://dev.jksongs.com/chordsheet',
   slaktrak: undefined,
   chordfinder: undefined,
   resonance: undefined,
