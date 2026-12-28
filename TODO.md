@@ -9,9 +9,6 @@
 - [ ] Move CSSMen to cssmen.jksongs.com and link to it
   Why: every app should live under jksongs.com. Jon agreed to the move on 2026-12-27.
   Done when: it opens at cssmen.jksongs.com, that address is in `src/site.ts`, and the old one is off.
-- [ ] Publish SlakTrak at dev.jksongs.com/slaktrak
-  Why: same as the chord sheet app.
-  Done when: it opens there, `src/site.ts` has the address, and the chord sheet app offers "Open in SlakTrak" online again (`slaktrak()` in MusicRepos' `browser.rs`).
 - [ ] Publish Chordfinder at dev.jksongs.com/chordfinder
   Why: it has the shared look now and works on phones and computers, but only on Jon's computer.
   Done when: Jon is happy with it, it opens there, `src/site.ts` has the address, and the front page shows it with a picture instead of "Coming next".
@@ -26,6 +23,7 @@
 
 ## Done
 
+- [x] Publish SlakTrak at dev.jksongs.com/slaktrak
 - [x] Publish the chord sheet app at dev.jksongs.com/chordsheet
 - [x] Publish the site at dev.jksongs.com
 - [x] Send jonk100.netlify.app to the new address
