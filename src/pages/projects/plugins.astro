@@ -6,11 +6,14 @@ import bass5 from '../../assets/plugins/5frontbass.webp';
 import debess from '../../assets/plugins/debess.webp';
 import drumsane from '../../assets/plugins/drumsane.webp';
 import drumseq from '../../assets/plugins/drumseq.webp';
+import emoamp from '../../assets/plugins/emoamp.webp';
 import gainMatch from '../../assets/plugins/gain-match.webp';
 import green from '../../assets/plugins/green-machine.webp';
 import ironbass from '../../assets/plugins/ironbass.webp';
+import jsynth from '../../assets/plugins/jsynth100.webp';
 import kstation from '../../assets/plugins/kstation.webp';
 import analyzer from '../../assets/plugins/mix-analyzer.webp';
+import sovereign from '../../assets/plugins/sovereignamp.webp';
 import sweeten from '../../assets/plugins/sweeten.webp';
 import tapedelay from '../../assets/plugins/tapedelay2.webp';
 import toneslant from '../../assets/plugins/toneslant.webp';
@@ -20,10 +23,13 @@ import rider from '../../assets/plugins/vocal-rider.webp';
 type Plugin = [name: string, picture: ImageMetadata, alt: string, text: string];
 
 const groups: { title: string; plugins: Plugin[] }[] = [
-  { title: 'Guitar and bass', plugins: [
+  { title: 'Guitar, bass and synth', plugins: [
     ['Green Machine', green, 'Green Machine, a green pedal with knobs for overdrive, tone and level', 'Seven versions of the Tube Screamer pedal, starting with the 1979 original. Each one tells you what makes it different.'],
+    ['SovereignAmp', sovereign, 'SovereignAmp, with sections for gain, tone, power and speaker cabinets', 'A tube guitar amp with five speaker cabinets.'],
+    ['EmoAmp', emoamp, 'EmoAmp, with a row of buttons named after five bands above the amp’s knobs', 'A guitar amp for 2000s emo and pop-punk, with settings for five bands.'],
     ['IronBass', ironbass, 'IronBass, with a fretboard showing the note being played above a row of knobs', 'An electric bass with no recordings in it. The strings, pickups and speakers are all worked out in code as it plays.'],
     ['5frontbass', bass5, '5frontbass, with sections for articulation, pickups, amp and effects above a fretboard', 'Another bass made the same way, played with a finger, a pick or a slap.'],
+    ['JSynth100', jsynth, 'JSynth100, with lines joining each part of the synth and an explanation along the bottom', 'A simple synth that teaches you how synths work while you play it.'],
   ] },
   { title: 'Drums', plugins: [
     ['VelocityKit', velocitykit, 'VelocityKit, a drum kit seen from above with the kick and snare lit up', 'A 19-piece kit that needs one recording of each drum. It works out the softer hits itself.'],
@@ -81,14 +87,11 @@ const ports: Plugin[] = [
   </section>
 
   <section class="wrap">
-    <h2>And a few more</h2>
+    <h2>Still testing</h2>
     <ul class="more first">
-      <li><b>SovereignAmp</b><p>A tube guitar amp with five speaker cabinets.</p><span class="state">Works</span></li>
-      <li><b>EmoAmp</b><p>A guitar amp for 2000s emo and pop-punk, with settings for five bands.</p><span class="state">Works</span></li>
-      <li><b>JSynth100</b><p>A simple synth that teaches you how synths work while you play it.</p><span class="state">Works</span></li>
-      <li><b>Spectral Ducker</b><p>Makes room for a voice by turning down only the parts of the music that get in its way.</p><span class="state">Still testing</span></li>
-      <li><b>Reference A/B</b><p>Switches between your mix and songs you love, at the same loudness.</p><span class="state">Still testing</span></li>
-      <li><b>SpotRepair</b><p>Fixes a mouth click or a guitar squeak in an otherwise good take.</p><span class="state">Still testing</span></li>
+      <li><b>Spectral Ducker</b><p>Makes room for a voice by turning down only the parts of the music that get in its way.</p></li>
+      <li><b>Reference A/B</b><p>Switches between your mix and songs you love, at the same loudness.</p></li>
+      <li><b>SpotRepair</b><p>Fixes a mouth click or a guitar squeak in an otherwise good take.</p></li>
     </ul>
   </section>
 </Page>
