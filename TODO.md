@@ -7,16 +7,16 @@
   Done when: Cloudflare builds this repository on every push to `base`.
   Blocked by: Jon connecting the GitHub repository in the Cloudflare dashboard (Workers & Pages, `dev-jksongs`, Settings, Builds).
 
-- [ ] Publish Resonance at dev.jksongs.com/resonance
-  Why: the front page says it opens soon.
-  Done when: the course opens there and `src/site.ts` has the address.
-
 - [ ] Link to Niri Settings and Shell Telemetry
   Why: both lead "Other projects" but say "Not public yet".
   Done when: both repositories are public and the page links to them.
   Blocked by: Jon's go-ahead to make each one public.
 
 ## Done
+
+- [x] Publish Resonance at dev.jksongs.com/resonance
+  Why: the front page says it opens soon.
+  Done when: the course opens there and `src/site.ts` has the address.
 
 - [x] Publish Chordfinder at dev.jksongs.com/chordfinder
 

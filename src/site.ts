@@ -8,7 +8,7 @@ export const apps: Record<'chordsheet' | 'slaktrak' | 'chordfinder' | 'resonance
   chordsheet: 'https://dev.jksongs.com/chordsheet',
   slaktrak: 'https://dev.jksongs.com/slaktrak',
   chordfinder: 'https://dev.jksongs.com/chordfinder',
-  resonance: undefined,
+  resonance: 'https://dev.jksongs.com/resonance',
   cssmen: 'https://cssmen.jksongs.com',
 };
 
