@@ -12,6 +12,7 @@ import velocitykit from '../assets/plugins/velocitykit.webp';
 import rider from '../assets/plugins/vocal-rider.webp';
 import jon from '../assets/site/jon.webp';
 import chordsheet from '../assets/site/chordsheet.webp';
+import chordfinder from '../assets/site/chordfinder.webp';
 import slaktrak from '../assets/site/slaktrak.webp';
 import nigel from '../assets/site/nigel.webp';
 import clive from '../assets/site/clive.webp';
@@ -88,6 +89,14 @@ const person = {
       </div>
     </div>
     <div class="work">
+      <Image class="shot" src={chordfinder} alt="Chordfinder showing a Cmaj7 chord on a guitar neck, with its notes in color" />
+      <div class="txt">
+        <h3>Chordfinder</h3>
+        <p>Tap a guitar neck or a piano to hear the notes and see what the chord is called. Or name a chord and step through ways to play it. Bass, ukulele and mandolin work too.</p>
+        <a class="btn" href={apps.chordfinder}>Open Chordfinder</a>
+      </div>
+    </div>
+    <div class="work">
       <div class="four">
         <Image src={green} alt="Green Machine, a guitar pedal plugin" />
         <Image src={velocitykit} alt="VelocityKit, a drum kit plugin seen from above" />
@@ -101,7 +110,6 @@ const person = {
       </div>
     </div>
     <ul class="more">
-      <li><b>Chordfinder</b><p>Tap a guitar neck or a piano and it names the chord you’re holding.</p><span class="state">Coming next</span></li>
       <li><b>Practice</b><p>A practice log for any instrument.</p><span class="state">In the works</span></li>
     </ul>
   </section>

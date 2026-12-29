@@ -7,10 +7,6 @@
   Done when: Cloudflare builds this repository on every push to `base`.
   Blocked by: Jon connecting the GitHub repository in the Cloudflare dashboard (Workers & Pages, `dev-jksongs`, Settings, Builds).
 
-- [ ] Publish Chordfinder at dev.jksongs.com/chordfinder
-  Why: it has the shared look now and works on phones and computers, but only on Jon's computer.
-  Done when: Jon is happy with it, it opens there, `src/site.ts` has the address, and the front page shows it with a picture instead of "Coming next".
-
 - [ ] Publish Resonance at dev.jksongs.com/resonance
   Why: the front page says it opens soon.
   Done when: the course opens there and `src/site.ts` has the address.
@@ -21,6 +17,8 @@
   Blocked by: Jon's go-ahead to make each one public.
 
 ## Done
+
+- [x] Publish Chordfinder at dev.jksongs.com/chordfinder
 
 - [x] Move CSSMen to cssmen.jksongs.com and link to it
   Why: every app should live under jksongs.com. Jon agreed to the move on 2026-12-27.
