@@ -19,8 +19,18 @@ for (const path of [...pages, '/404']) {
 
     for (const width of [1360, 820, 390, 320]) {
       await page.setViewportSize({ width, height: 860 });
-      const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      expect.soft(extra, `sideways scrolling at ${width}px`).toBeLessThanOrEqual(0);
+      const { extra, culprits } = await page.evaluate(() => {
+        const extra = document.documentElement.scrollWidth - innerWidth;
+        // Name the innermost elements that stick out, so a failure says where to look
+        const wide = [...document.body.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5);
+        const innermost = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
+        const culprits = innermost.slice(0, 3).map((el) => {
+          const name = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).join('.')}` : '');
+          return `${name} "${(el.textContent ?? '').trim().slice(0, 40)}" ends at ${Math.round(el.getBoundingClientRect().right)}px`;
+        });
+        return { extra, culprits };
+      });
+      expect.soft(extra, `sideways scrolling at ${width}px: ${culprits.join('; ') || 'nothing found'}`).toBeLessThanOrEqual(0);
       if (width !== 1360 && width !== 390) continue;
       const axe = new AxeBuilder({ page });
       // Code has the same colors at every width, and thousands of words to check
