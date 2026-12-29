@@ -34,6 +34,15 @@ for (const path of [...pages, '/404']) {
         const all = [document.body, ...document.body.querySelectorAll('*')];
         const wide = all.filter((el) => right(el) > innerWidth && !clipped(el));
         const innermost = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
+        // Text can spill out of a box that itself fits, like a long word in a heading
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const range = document.createRange();
+        for (let node = walker.nextNode(); node && innermost.length < 3; node = walker.nextNode()) {
+          const parent = node.parentElement;
+          if (!parent || clipped(node as unknown as Element) || !node.textContent?.trim()) continue;
+          range.selectNodeContents(node);
+          if (range.getBoundingClientRect().right > innerWidth && !innermost.includes(parent)) innermost.push(parent);
+        }
         // Nothing sticks out on its own? Then list what reaches furthest right
         const picks = innermost.length ? innermost : [...all].sort((a, b) => right(b) - right(a));
         const culprits = picks.slice(0, 3).map((el) => {
