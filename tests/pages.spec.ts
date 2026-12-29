@@ -22,7 +22,14 @@ for (const path of [...pages, '/404']) {
       const { extra, culprits } = await page.evaluate(() => {
         const extra = document.documentElement.scrollWidth - innerWidth;
         // Name the innermost elements that stick out, so a failure says where to look
-        const wide = [...document.body.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5);
+        // Skip what sits inside its own scroll box, like code blocks: it scrolls there, not the page
+        const clipped = (el: Element) => {
+          for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+            if (getComputedStyle(up).overflowX !== 'visible') return true;
+          }
+          return false;
+        };
+        const wide = [...document.body.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 && !clipped(el));
         const innermost = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
         const culprits = innermost.slice(0, 3).map((el) => {
           const name = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).join('.')}` : '');
