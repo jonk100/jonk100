@@ -9,7 +9,7 @@ export const apps: Record<'chordsheet' | 'slaktrak' | 'chordfinder' | 'resonance
   slaktrak: 'https://dev.jksongs.com/slaktrak',
   chordfinder: undefined,
   resonance: undefined,
-  cssmen: undefined,
+  cssmen: 'https://cssmen.jksongs.com',
 };
 
 /** Will move to hermajestysdispleasure.jksongs.com */
