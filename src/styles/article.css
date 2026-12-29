@@ -9,6 +9,8 @@
 .article > * + * { margin-top:1.15em }
 .article { font-size:19px; line-height:1.62 }
 .article h2 { display:block; border:0; padding:0; margin:1.9em 0 0; font-size:clamp(27px,2.7vw,36px); line-height:1.12 }
+/* Long unbroken runs in headings, like "(JavaScript/TypeScript)", wrap instead of pushing the page sideways on small phones */
+.article :is(h1,h2,h3,h4) { overflow-wrap:break-word }
 .article h3 { font-size:clamp(22px,2vw,26px); margin-top:1.7em; line-height:1.2 }
 .article h4 { font-size:19px; margin:1.6em 0 0 }
 .article h1 { font:800 clamp(27px,2.7vw,36px)/1.12 var(--font-page); color:inherit; text-shadow:none; letter-spacing:-.025em; margin-top:1.6em }

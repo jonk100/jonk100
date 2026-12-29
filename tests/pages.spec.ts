@@ -34,20 +34,22 @@ for (const path of [...pages, '/404']) {
         const all = [document.body, ...document.body.querySelectorAll('*')];
         const wide = all.filter((el) => right(el) > innerWidth && !clipped(el));
         const innermost = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
+        const ends = new Map<Element, number>(innermost.map((el) => [el, right(el)]));
         // Text can spill out of a box that itself fits, like a long word in a heading
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const range = document.createRange();
-        for (let node = walker.nextNode(); node && innermost.length < 3; node = walker.nextNode()) {
+        for (let node = walker.nextNode(); node && ends.size < 3; node = walker.nextNode()) {
           const parent = node.parentElement;
-          if (!parent || clipped(node as unknown as Element) || !node.textContent?.trim()) continue;
+          if (!parent || ends.has(parent) || clipped(node as unknown as Element) || !node.textContent?.trim()) continue;
           range.selectNodeContents(node);
-          if (range.getBoundingClientRect().right > innerWidth && !innermost.includes(parent)) innermost.push(parent);
+          const end = range.getBoundingClientRect().right;
+          if (end > innerWidth) ends.set(parent, end);
         }
         // Nothing sticks out on its own? Then list what reaches furthest right
-        const picks = innermost.length ? innermost : [...all].sort((a, b) => right(b) - right(a));
-        const culprits = picks.slice(0, 3).map((el) => {
+        if (!ends.size) [...all].sort((a, b) => right(b) - right(a)).slice(0, 3).forEach((el) => ends.set(el, right(el)));
+        const culprits = [...ends].slice(0, 3).map(([el, end]) => {
           const name = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).join('.')}` : '');
-          return `${name} "${(el.textContent ?? '').trim().slice(0, 40)}" ends at ${right(el).toFixed(1)}px`;
+          return `${name} "${(el.textContent ?? '').trim().slice(0, 40)}" ends at ${end.toFixed(1)}px`;
         });
         return { extra, culprits };
       });
