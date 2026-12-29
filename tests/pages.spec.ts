@@ -21,19 +21,24 @@ for (const path of [...pages, '/404']) {
       await page.setViewportSize({ width, height: 860 });
       const { extra, culprits } = await page.evaluate(() => {
         const extra = document.documentElement.scrollWidth - innerWidth;
-        // Name the innermost elements that stick out, so a failure says where to look
-        // Skip what sits inside its own scroll box, like code blocks: it scrolls there, not the page
+        if (extra <= 0) return { extra, culprits: [] as string[] };
+        // Name the innermost elements that stick out, so a failure says where to look.
+        // Skip what sits inside its own scroll box, like code blocks: it scrolls there, not the page.
         const clipped = (el: Element) => {
-          for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+          for (let up = el.parentElement; up && up !== document.documentElement; up = up.parentElement) {
             if (getComputedStyle(up).overflowX !== 'visible') return true;
           }
           return false;
         };
-        const wide = [...document.body.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 && !clipped(el));
+        const right = (el: Element) => el.getBoundingClientRect().right;
+        const all = [document.body, ...document.body.querySelectorAll('*')];
+        const wide = all.filter((el) => right(el) > innerWidth && !clipped(el));
         const innermost = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
-        const culprits = innermost.slice(0, 3).map((el) => {
+        // Nothing sticks out on its own? Then list what reaches furthest right
+        const picks = innermost.length ? innermost : [...all].sort((a, b) => right(b) - right(a));
+        const culprits = picks.slice(0, 3).map((el) => {
           const name = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/).join('.')}` : '');
-          return `${name} "${(el.textContent ?? '').trim().slice(0, 40)}" ends at ${Math.round(el.getBoundingClientRect().right)}px`;
+          return `${name} "${(el.textContent ?? '').trim().slice(0, 40)}" ends at ${right(el).toFixed(1)}px`;
         });
         return { extra, culprits };
       });
