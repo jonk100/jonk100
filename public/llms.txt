@@ -1,0 +1,27 @@
+# Jon Krause (dev.jksongs.com)
+
+> Songs, scripts, and small programs Jon Krause made to plan and organize music, thoughts, and writing — including music tools, REAPER audio plugins, and Resonance, a free beginner Rust course taught through music.
+
+## Courses
+- [Resonance: Learn Rust through music and sound](https://dev.jksongs.com/resonance/): free 14-lesson beginner Rust course with a 13-part music primer, two glossaries, and real compiler errors
+- [Resonance full LLM summary](https://dev.jksongs.com/resonance/llms.txt): complete index of every lesson, music primer part, glossary, and blog post in Resonance
+
+## Music tools
+- [An untitled chord sheet app](https://dev.jksongs.com/chordsheet): type a chord chart as plain text and view it as cards or a printed page ([how it works](https://dev.jksongs.com/projects/chordsheet))
+- [SlakTrak](https://dev.jksongs.com/slaktrak): try out chord progressions with bass and drums, then export MIDI or a chord chart ([how it works](https://dev.jksongs.com/projects/slaktrak))
+- [Chordfinder](https://dev.jksongs.com/chordfinder): interactive chord diagrams and audio for guitar, piano, bass, ukulele, and mandolin
+- [REAPER plugins](https://dev.jksongs.com/projects/plugins): 20 amps, basses, drums, and mixing tools built for REAPER
+
+## Scripts & other projects
+- [Her Majesty's Displeasure](https://dev.jksongs.com/projects/hmd): six-part limited series write-up (series bible at https://hmd-bible.netlify.app/)
+- [wReady](https://dev.jksongs.com/projects/wready): retired screenwriting organizer kept in pictures and notes
+- [Other projects](https://dev.jksongs.com/other-projects): CSSMen (https://cssmen.jksongs.com), re:MindMatters, ThroughLion
+
+## Writing & reference
+- [Blog](https://dev.jksongs.com/blog): articles on songwriting, screenwriting, remark/AST plugins, favicons, RAG, and Astro
+- [Glossary](https://dev.jksongs.com/glossary): plain-language explanations of programming and compiler terms (AST, lexer, parser, token, transpiler, etc.)
+
+## Elsewhere
+- [Music site](https://jksongs.com): Jon Krause's song "Save the World, Kids"
+- [GitHub](https://github.com/jonk100)
+- Contact: jk@jksongs.com
